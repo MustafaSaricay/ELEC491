@@ -1,0 +1,49 @@
+# CarLink server configuration (Raspberry Pi side).
+# Steering and motor values are calibration data: re-measure them after any
+# mechanical change (CLAUDE.md, rule 7).
+
+[server]
+host = "0.0.0.0"
+port = 8770
+# Shared secret the app must send before it can command the car. Leave empty to
+# use ~/.config/carlink/token, which is generated on first start and printed.
+token = ""
+tick_hz = 25                  # state machine + setpoint rate
+status_hz = 10                # status messages streamed to the app
+heartbeat_timeout_s = 0.5     # no app heartbeat for this long -> vehicle stops
+drive_timeout_s = 0.3         # no manual drive message for this long -> throttle 0
+takeover_after_s = 2.0        # another phone may take control once the current one is silent this long
+allow_manual = true           # false in the final build: only park / summon / stop
+
+[control]
+# Runs in its own process (rule 1). It stops the motor by itself if the server
+# stops sending fresh setpoints.
+rate_hz = 50
+cmd_timeout_s = 0.25
+max_throttle = 0.5            # hard cap on |throttle| for every mode (rule 5: stay low speed)
+manual_max_throttle = 0.4     # cap for manual driving from the app
+throttle_slew_per_s = 2.0     # max increase of |throttle| per second; decreases are instant
+realtime_priority = 50        # SCHED_FIFO priority (needs CAP_SYS_NICE); 0 disables
+
+[pwm]
+# Pi 5 hardware PWM through sysfs. Needs `dtoverlay=pwm-2chan` in
+# /boot/firmware/config.txt (GPIO18 = channel 2, GPIO19 = channel 3).
+chip = -1                     # -1: find the RP1 PWM0 chip automatically; else N of /sys/class/pwm/pwmchipN
+chip_match = "1f00098000.pwm" # device name used for auto-detection
+
+[steering]
+pwm_channel = 2               # GPIO18
+frequency_hz = 50
+center_us = 1500              # pulse that makes the wheels point straight
+left_us = 1900                # pulse at full left  (steer = +1)
+right_us = 1100               # pulse at full right (steer = -1)
+
+[motor]
+pwm_channel = 3               # GPIO19 -> driver ENA / PWMA
+frequency_hz = 1000
+in1_pin = 23                  # BCM numbers of the direction inputs
+in2_pin = 24                  # -1 if the driver has a single DIR input
+standby_pin = -1              # TB6612 STBY, -1 if unused
+min_duty = 0.15               # dead-zone compensation: smallest duty that turns the wheels
+invert = false                # swap forward / reverse
+brake_on_stop = false         # true: short the motor (IN1 = IN2 = 1) at zero throttle

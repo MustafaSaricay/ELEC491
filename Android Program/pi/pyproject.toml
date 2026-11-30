@@ -1,0 +1,20 @@
+[project]
+name = "carlink"
+version = "0.1.0"
+description = "ELEC 491: WebSocket link between the Android app and the car's Raspberry Pi"
+requires-python = ">=3.11"
+dependencies = ["websockets>=10.4"]
+
+[project.optional-dependencies]
+pi = ["gpiozero", "lgpio"]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["carlink"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,26 @@
+# Starts the CarLink server at boot on the Raspberry Pi.
+# Install (adjust User and paths if your checkout is elsewhere):
+#   sudo cp deploy/carlink.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now carlink
+#   journalctl -u carlink -f          # live log (the token is printed at start)
+[Unit]
+Description=CarLink phone <-> car link server (ELEC 491)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+Group=pi
+SupplementaryGroups=gpio
+WorkingDirectory=/home/pi/carlink/pi
+ExecStart=/home/pi/carlink/pi/.venv/bin/python -m carlink
+# SCHED_FIFO for the motor-control process without running as root.
+AmbientCapabilities=CAP_SYS_NICE
+# SIGTERM to the server only; it stops the motor process itself. SIGKILL for all after 5 s.
+KillMode=mixed
+TimeoutStopSec=5
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

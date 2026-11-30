@@ -1,0 +1,92 @@
+"""Configuration: defaults, TOML loading and the app token."""
+
+from __future__ import annotations
+
+import copy
+import os
+import secrets
+import tomllib
+from pathlib import Path
+
+DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent / "config.toml"
+TOKEN_PATH = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "carlink" / "token"
+
+DEFAULTS: dict = {
+    "server": {
+        "host": "0.0.0.0",
+        "port": 8770,
+        "token": "",
+        "tick_hz": 25,
+        "status_hz": 10,
+        "heartbeat_timeout_s": 0.5,
+        "drive_timeout_s": 0.3,
+        "takeover_after_s": 2.0,
+        "allow_manual": True,
+    },
+    "control": {
+        "rate_hz": 50,
+        "cmd_timeout_s": 0.25,
+        "max_throttle": 0.5,
+        "manual_max_throttle": 0.4,
+        "throttle_slew_per_s": 2.0,
+        "realtime_priority": 50,
+    },
+    "pwm": {"chip": -1, "chip_match": "1f00098000.pwm"},
+    "steering": {
+        "pwm_channel": 2,
+        "frequency_hz": 50,
+        "center_us": 1500,
+        "left_us": 1900,
+        "right_us": 1100,
+    },
+    "motor": {
+        "pwm_channel": 3,
+        "frequency_hz": 1000,
+        "in1_pin": 23,
+        "in2_pin": 24,
+        "standby_pin": -1,
+        "min_duty": 0.15,
+        "invert": False,
+        "brake_on_stop": False,
+    },
+}
+
+
+def _merge(base: dict, over: dict, where: str = "") -> dict:
+    for key, value in over.items():
+        if key not in base:
+            raise ValueError(f"unknown config key {where}{key}")
+        if isinstance(base[key], dict):
+            if not isinstance(value, dict):
+                raise ValueError(f"config {where}{key} must be a table")
+            _merge(base[key], value, f"{where}{key}.")
+        else:
+            base[key] = value
+    return base
+
+
+def load_config(path: Path | None = None, overrides: dict | None = None) -> dict:
+    """Defaults <- TOML file <- overrides. Unknown keys are an error (catches typos)."""
+    cfg = copy.deepcopy(DEFAULTS)
+    path = path or DEFAULT_CONFIG_PATH
+    if path.exists():
+        with open(path, "rb") as f:
+            _merge(cfg, tomllib.load(f))
+    if overrides:
+        _merge(cfg, copy.deepcopy(overrides))
+    return cfg
+
+
+def resolve_token(cfg: dict) -> tuple[str, str]:
+    """Return (token, where it came from). Generates and stores one if none exists."""
+    if os.environ.get("CARLINK_TOKEN"):
+        return os.environ["CARLINK_TOKEN"], "CARLINK_TOKEN"
+    if cfg["server"]["token"]:
+        return cfg["server"]["token"], "config.toml"
+    if TOKEN_PATH.exists():
+        return TOKEN_PATH.read_text().strip(), str(TOKEN_PATH)
+    token = secrets.token_urlsafe(9)  # 12 characters, easy to type on a phone
+    TOKEN_PATH.parent.mkdir(parents=True, exist_ok=True)
+    TOKEN_PATH.touch(mode=0o600)
+    TOKEN_PATH.write_text(token + "\n")
+    return token, f"{TOKEN_PATH} (newly generated)"

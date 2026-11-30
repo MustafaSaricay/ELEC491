@@ -1,0 +1,198 @@
+"""WebSocket server the Android app connects to. Protocol: ../PROTOCOL.md."""
+
+from __future__ import annotations
+
+import asyncio
+import hmac
+import json
+import logging
+import time
+
+try:  # websockets >= 13
+    from websockets.asyncio.server import serve
+except ImportError:  # websockets 10-12 (e.g. Raspberry Pi OS apt package)
+    from websockets import serve
+from websockets.exceptions import ConnectionClosed
+
+from .vehicle import Vehicle
+
+log = logging.getLogger("carlink.server")
+
+PROTOCOL_VERSION = 1
+
+
+class Client:
+    """One authenticated connection. Outgoing messages go through a bounded queue so
+    a slow or dead phone can never block the tick loop."""
+
+    def __init__(self, ws):
+        self.ws = ws
+        self.queue: asyncio.Queue[str] = asyncio.Queue(maxsize=64)
+        self.sender = asyncio.create_task(self._send_loop())
+
+    def send(self, obj: dict) -> None:
+        try:
+            self.queue.put_nowait(json.dumps(obj))
+        except asyncio.QueueFull:
+            pass  # drop: status is re-sent every 100 ms anyway
+
+    async def _send_loop(self) -> None:
+        try:
+            while True:
+                await self.ws.send(await self.queue.get())
+        except (ConnectionClosed, asyncio.CancelledError):
+            pass
+
+    def close(self, code: int, reason: str) -> None:
+        self.sender.cancel()
+        asyncio.create_task(self.ws.close(code, reason))
+
+
+class CarLinkServer:
+    def __init__(self, cfg: dict, token: str, control, vehicle: Vehicle):
+        self.cfg = cfg
+        self.token = token.encode()
+        self.control = control
+        self.vehicle = vehicle
+        self.controller: Client | None = None
+        self.last_rx = -1e9
+
+    # ---- connection handling --------------------------------------------------
+
+    async def handler(self, ws) -> None:
+        peer = ws.remote_address[0] if ws.remote_address else "?"
+        try:
+            hello = json.loads(await asyncio.wait_for(ws.recv(), timeout=3.0))
+        except (asyncio.TimeoutError, ValueError, ConnectionClosed):
+            await ws.close(4001, "expected hello")
+            return
+        if not isinstance(hello, dict) or hello.get("type") != "hello":
+            await ws.close(4001, "expected hello")
+            return
+        if not hmac.compare_digest(str(hello.get("token", "")).encode(), self.token):
+            log.warning("rejected %s: wrong token", peer)
+            await asyncio.sleep(1.0)  # slows down guessing
+            await ws.close(4003, "wrong token")
+            return
+
+        now = time.monotonic()
+        if self.controller is not None:
+            if now - self.last_rx < self.cfg["server"]["takeover_after_s"]:
+                log.warning("rejected %s: another device is in control", peer)
+                await ws.close(4009, "another device is in control")
+                return
+            log.warning("%s takes over from a silent device", peer)
+            self.controller.close(4010, "taken over by another device")
+        client = Client(ws)
+        self.controller = client
+        self.last_rx = now
+        self.vehicle.on_heartbeat(now)
+        log.info("%s connected (%s)", peer, hello.get("device", "unknown device"))
+        client.send({"type": "welcome", "v": PROTOCOL_VERSION, **self._caps()})
+        client.send(self._status())
+        try:
+            async for raw in ws:
+                if self.controller is not client:
+                    break
+                self.last_rx = time.monotonic()
+                self._dispatch(client, raw)
+        except ConnectionClosed:
+            pass
+        finally:
+            client.sender.cancel()
+            if self.controller is client:
+                self.controller = None
+                self.vehicle.on_disconnect()
+                self._tick()  # apply the stop right away
+                log.info("%s disconnected", peer)
+
+    def _dispatch(self, client: Client, raw) -> None:
+        now = time.monotonic()
+        try:
+            msg = json.loads(raw)
+            kind = msg["type"]
+        except (ValueError, TypeError, KeyError):
+            client.send({"type": "event", "level": "error", "msg": "malformed message"})
+            return
+        if kind == "hb":
+            self.vehicle.on_heartbeat(now)
+            client.send({"type": "hb_ack", "seq": msg.get("seq"), "t": msg.get("t")})
+        elif kind == "drive":
+            self.vehicle.on_drive(msg.get("throttle", 0), msg.get("steer", 0), now)
+        elif kind == "cmd":
+            cmd = str(msg.get("cmd"))
+            log.info("command %s", cmd)
+            self.vehicle.on_command(cmd, msg, now)
+            self._tick()  # stop / e-stop take effect without waiting for the next tick
+            client.send(self._status())
+        else:
+            client.send({"type": "event", "level": "warn", "msg": f"unknown message type '{kind}'"})
+        self._flush_events()
+
+    # ---- periodic -------------------------------------------------------------
+
+    def _tick(self) -> None:
+        if not self.control.alive():
+            self.control.force_motor_off()
+            self.vehicle.on_control_failure()
+        throttle, steer, estop = self.vehicle.tick(time.monotonic())
+        self.control.write(throttle, steer, estop)
+
+    def _flush_events(self) -> None:
+        for level, msg in self.vehicle.events:
+            log.log(logging.WARNING if level != "info" else logging.INFO, "event: %s", msg)
+            if self.controller:
+                self.controller.send({"type": "event", "level": level, "msg": msg})
+        self.vehicle.events.clear()
+
+    def _caps(self) -> dict:
+        s = self.cfg["server"]
+        return {
+            "manual_allowed": s["allow_manual"],
+            "heartbeat_timeout_s": s["heartbeat_timeout_s"],
+            "drive_timeout_s": s["drive_timeout_s"],
+        }
+
+    def _status(self) -> dict:
+        st = self.vehicle.status()
+        applied = self.control.read()
+        st.update(
+            throttle=round(applied["throttle"], 3),
+            steer=round(applied["steer"], 3),
+            control_ok=self.vehicle.control_ok,
+        )
+        return st
+
+    async def tick_loop(self) -> None:
+        s = self.cfg["server"]
+        period = 1.0 / s["tick_hz"]
+        status_every = max(1, round(s["tick_hz"] / s["status_hz"]))
+        n = 0
+        next_t = time.monotonic()
+        while True:
+            self._tick()
+            self._flush_events()
+            n += 1
+            if self.controller and n % status_every == 0:
+                self.controller.send(self._status())
+            next_t += period
+            await asyncio.sleep(max(0.0, next_t - time.monotonic()))
+            if time.monotonic() - next_t > period:
+                next_t = time.monotonic()
+
+    async def run(self, stop: asyncio.Event, ready: asyncio.Event | None = None) -> None:
+        s = self.cfg["server"]
+        ticker = asyncio.create_task(self.tick_loop())
+        try:
+            async with serve(self.handler, s["host"], s["port"], max_size=4096,
+                             ping_interval=2, ping_timeout=4) as server:
+                sockets = getattr(server, "sockets", None) or []
+                if sockets:
+                    self.port = sockets[0].getsockname()[1]
+                if ready:
+                    ready.set()
+                await stop.wait()
+        finally:
+            ticker.cancel()
+            self.vehicle.on_disconnect()
+            self.control.write(0.0, 0.0, True)
