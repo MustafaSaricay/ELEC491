@@ -4,7 +4,7 @@ from time import sleep
 ANGLE = 15             # sweep limit in degrees (each side)
 
 # Standard servo: 0.5-2.5 ms over 180 deg, 1.5 ms = centre. +angle = left.
-servo = AngularServo(18, min_angle=-10, max_angle=10,
+servo = AngularServo(18, min_angle=-90, max_angle=90,
                      min_pulse_width=0.0005, max_pulse_width=0.0025)
 
 servo.angle = 0        # start from zero (centre)
