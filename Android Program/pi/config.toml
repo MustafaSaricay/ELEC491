@@ -34,9 +34,12 @@ chip_match = "1f00098000.pwm" # device name used for auto-detection
 [steering]
 pwm_channel = 2               # GPIO18
 frequency_hz = 50
-center_us = 1500              # pulse that makes the wheels point straight
-left_us = 1900                # pulse at full left  (steer = +1)
-right_us = 1100               # pulse at full right (steer = -1)
+# Chassis is skewed: straight is the old "Left 30%" pulse (1500 + 0.3 * 400).
+# Range is +-45 deg of servo horn around it (standard servo: 2000 us / 180 deg
+# = 11.1 us/deg, so 45 deg = 500 us).
+center_us = 1620              # pulse that makes the wheels point straight
+left_us = 2120                # pulse at full left  (steer = +1), centre + 45 deg
+right_us = 1120               # pulse at full right (steer = -1), centre - 45 deg
 
 [motor]
 type = "stepper"
