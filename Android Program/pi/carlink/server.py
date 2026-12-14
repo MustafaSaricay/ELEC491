@@ -56,6 +56,7 @@ class CarLinkServer:
         self.vehicle = vehicle
         self.controller: Client | None = None
         self.last_rx = -1e9
+        self._last_drive = None  # last logged (throttle, steer) from the app
 
     # ---- connection handling --------------------------------------------------
 
@@ -85,6 +86,7 @@ class CarLinkServer:
             self.controller.close(4010, "taken over by another device")
         client = Client(ws)
         self.controller = client
+        self._last_drive = None
         self.last_rx = now
         self.vehicle.on_heartbeat(now)
         log.info("%s connected (%s)", peer, hello.get("device", "unknown device"))
@@ -119,15 +121,33 @@ class CarLinkServer:
             client.send({"type": "hb_ack", "seq": msg.get("seq"), "t": msg.get("t")})
         elif kind == "drive":
             self.vehicle.on_drive(msg.get("throttle", 0), msg.get("steer", 0), now)
+            self._log_drive(msg, now)
         elif kind == "cmd":
             cmd = str(msg.get("cmd"))
-            log.info("command %s", cmd)
+            args = {k: v for k, v in msg.items() if k not in ("type", "cmd")}
+            log.info("command %s%s", cmd, f" {args}" if args else "")
             self.vehicle.on_command(cmd, msg, now)
             self._tick()  # stop / e-stop take effect without waiting for the next tick
+            st = self.vehicle.status()
+            log.info("command %s -> state %s%s", cmd, st["state"],
+                     f" (fault: {st['fault']})" if st["fault"] else "")
             client.send(self._status())
         else:
             client.send({"type": "event", "level": "warn", "msg": f"unknown message type '{kind}'"})
         self._flush_events()
+
+    def _log_drive(self, msg: dict, now: float) -> None:
+        """Log manual drive input when it changes (the app repeats it at 20 Hz while held)."""
+        try:
+            key = (round(float(msg.get("throttle", 0)), 2), round(float(msg.get("steer", 0)), 2))
+        except (TypeError, ValueError):
+            key = (msg.get("throttle"), msg.get("steer"))
+        if key == self._last_drive:
+            return
+        self._last_drive = key
+        state = self.vehicle.status()["state"]
+        result = "accepted" if self.vehicle.drive_stamp == now else "ignored"
+        log.info("drive throttle=%s steer=%s -> %s (state %s)", *key, result, state)
 
     # ---- periodic -------------------------------------------------------------
 

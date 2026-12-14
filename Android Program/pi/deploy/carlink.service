@@ -13,7 +13,8 @@ User=pi
 Group=pi
 SupplementaryGroups=gpio
 WorkingDirectory=/home/pi/carlink/pi
-ExecStart=/home/pi/carlink/pi/.venv/bin/python -m carlink
+# -v: debug log (applied throttle / steering pulse on every change). Drop it for a quieter log.
+ExecStart=/home/pi/carlink/pi/.venv/bin/python -m carlink -v
 # SCHED_FIFO for the motor-control process without running as root.
 AmbientCapabilities=CAP_SYS_NICE
 # SIGTERM to the server only; it stops the motor process itself. SIGKILL for all after 5 s.

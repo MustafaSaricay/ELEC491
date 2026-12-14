@@ -206,6 +206,28 @@ class StepperDriver:
                 p.close()
 
 
+class _ApplyLog:
+    """Debug-logs the applied throttle / steering, only when they change (the loop runs at 50 Hz)."""
+
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self.last = (None, None)
+
+    def __call__(self, throttle: float, steer: float) -> None:
+        now = (round(throttle, 2), round(steer, 2))
+        if now == self.last or not log.isEnabledFor(logging.DEBUG):
+            return
+        self.last = now
+        us = steer_to_us(steer, self.cfg["steering"])
+        m = self.cfg["motor"]
+        if m["type"] == "stepper":
+            sps = throttle_to_sps(throttle, m["min_steps_per_sec"], m["max_steps_per_sec"])
+            log.debug("apply throttle=%+.2f (%+.0f steps/s) steer=%+.2f (%.0f us)", throttle, sps, steer, us)
+        else:
+            duty = throttle_to_duty(throttle, m["min_duty"])
+            log.debug("apply throttle=%+.2f (duty %.2f) steer=%+.2f (%.0f us)", throttle, duty, steer, us)
+
+
 class Hardware:
     """Real servo + motor driver (DC or STEP/DIR/EN stepper)."""
 
@@ -239,8 +261,12 @@ class Hardware:
             raise ValueError(f"unknown motor type: {self.m_cfg['type']!r}")
 
         log.info("hardware ready on pwmchip%d (motor=%s)", chip, self.m_cfg["type"])
+        log.info("steering: centre %d us, full left %d us, full right %d us",
+                 self.s_cfg["center_us"], self.s_cfg["left_us"], self.s_cfg["right_us"])
+        self._log_apply = _ApplyLog(cfg)
 
     def apply(self, throttle: float, steer: float) -> None:
+        self._log_apply(throttle, steer)
         self.servo.set_duty_ns(steer_to_us(steer, self.s_cfg) * 1000)
         m = self.m_cfg
         if m["invert"]:
@@ -289,21 +315,11 @@ class MockHardware:
 
     def __init__(self, cfg: dict):
         self.cfg = cfg
-        self.last = (None, None)
+        self._log_apply = _ApplyLog(cfg)
         log.info("mock hardware (no GPIO / PWM is touched)")
 
     def apply(self, throttle: float, steer: float) -> None:
-        now = (round(throttle, 2), round(steer, 2))
-        if now != self.last:
-            us = steer_to_us(steer, self.cfg["steering"])
-            m = self.cfg["motor"]
-            if m["type"] == "stepper":
-                sps = throttle_to_sps(throttle, m["min_steps_per_sec"], m["max_steps_per_sec"])
-                log.debug("apply throttle=%+.2f (%+.0f steps/s) steer=%+.2f (%.0f us)", throttle, sps, steer, us)
-            else:
-                duty = throttle_to_duty(throttle, m["min_duty"])
-                log.debug("apply throttle=%+.2f (duty %.2f) steer=%+.2f (%.0f us)", throttle, duty, steer, us)
-            self.last = now
+        self._log_apply(throttle, steer)
 
     def close(self) -> None:
         log.info("mock hardware closed")
