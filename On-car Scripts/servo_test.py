@@ -1,8 +1,8 @@
 from pathlib import Path
 from time import sleep
 
-ANGLE = 15             # sweep limit in degrees (each side)
-STEP = 0.2             # degrees per update (smaller = smoother)
+ANGLE = 45             # sweep limit in degrees (each side)
+STEP = 1             # degrees per update (smaller = smoother)
 DELAY = 0.02           # seconds per update (one 50 Hz servo frame)
 
 # Hardware PWM on GPIO18 (Pi 5: PWM0 channel 2).

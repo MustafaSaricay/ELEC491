@@ -39,11 +39,14 @@ left_us = 1900                # pulse at full left  (steer = +1)
 right_us = 1100               # pulse at full right (steer = -1)
 
 [motor]
-pwm_channel = 3               # GPIO19 -> driver ENA / PWMA
-frequency_hz = 1000
-in1_pin = 23                  # BCM numbers of the direction inputs
-in2_pin = 24                  # -1 if the driver has a single DIR input
-standby_pin = -1              # TB6612 STBY, -1 if unused
-min_duty = 0.15               # dead-zone compensation: smallest duty that turns the wheels
-invert = false                # swap forward / reverse
-brake_on_stop = false         # true: short the motor (IN1 = IN2 = 1) at zero throttle
+type = "stepper"
+step_pin = 17
+dir_pin = 27
+enable_pin = 22
+steps_per_rev = 1600
+max_steps_per_sec = 2400.0   # with manual_max_throttle = 0.4, full stick ~= 984 steps/s
+min_steps_per_sec = 40.0
+enable_active_low = true
+hold_on_stop = false
+invert = false
+

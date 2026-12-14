@@ -40,6 +40,8 @@ DEFAULTS: dict = {
         "right_us": 1100,
     },
     "motor": {
+        "type": "dc",                 # "dc" or "stepper"
+        # DC motor settings
         "pwm_channel": 3,
         "frequency_hz": 1000,
         "in1_pin": 23,
@@ -48,6 +50,15 @@ DEFAULTS: dict = {
         "min_duty": 0.15,
         "invert": False,
         "brake_on_stop": False,
+        # Stepper motor settings (STEP / DIR / EN)
+        "step_pin": 17,
+        "dir_pin": 27,
+        "enable_pin": 22,
+        "steps_per_rev": 1600,
+        "max_steps_per_sec": 1000.0,  # 1000 steps/s == DELAY 0.0005 s
+        "min_steps_per_sec": 40.0,
+        "enable_active_low": True,    # LOW = enabled, HIGH = disabled
+        "hold_on_stop": False,        # False = disable driver when stopped
     },
 }
 
@@ -90,3 +101,4 @@ def resolve_token(cfg: dict) -> tuple[str, str]:
     TOKEN_PATH.touch(mode=0o600)
     TOKEN_PATH.write_text(token + "\n")
     return token, f"{TOKEN_PATH} (newly generated)"
+
