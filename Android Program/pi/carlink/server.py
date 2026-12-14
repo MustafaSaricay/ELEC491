@@ -6,6 +6,7 @@ import asyncio
 import hmac
 import json
 import logging
+import math
 import time
 
 try:  # websockets >= 13
@@ -49,11 +50,14 @@ class Client:
 
 
 class CarLinkServer:
-    def __init__(self, cfg: dict, token: str, control, vehicle: Vehicle):
+    def __init__(self, cfg: dict, token: str, control, vehicle: Vehicle, lidar=None):
         self.cfg = cfg
         self.token = token.encode()
         self.control = control
         self.vehicle = vehicle
+        self.lidar = lidar        # LidarFeed or None
+        self._scan_sent = 0       # seq of the last scan sent to the app
+        self._lidar_error = "starting"
         self.controller: Client | None = None
         self.last_rx = -1e9
         self._last_drive = None  # last logged (throttle, steer) from the app
@@ -171,6 +175,7 @@ class CarLinkServer:
             "manual_allowed": s["allow_manual"],
             "heartbeat_timeout_s": s["heartbeat_timeout_s"],
             "drive_timeout_s": s["drive_timeout_s"],
+            "lidar": self.lidar is not None,
         }
 
     def _status(self) -> dict:
@@ -181,16 +186,60 @@ class CarLinkServer:
             steer=round(applied["steer"], 3),
             control_ok=self.vehicle.control_ok,
         )
+        if self.lidar is not None:
+            _, _, _, hz = self.lidar.latest()
+            st["lidar"] = {"ok": self.lidar.error is None, "error": self.lidar.error, "hz": round(hz, 1)}
         return st
+
+    # ---- LiDAR ----------------------------------------------------------------
+
+    def _scan_msg(self) -> dict | None:
+        """The latest LiDAR scan if the app has not had it yet. Points are car-frame
+        centimetres [x0, y0, x1, y1, ...] (x forward, y left, origin rear-axle centre)."""
+        seq, stamp, pts, _ = self.lidar.latest()
+        if pts is None or seq == self._scan_sent:
+            return None
+        self._scan_sent = seq
+
+        def dist(forward: bool):
+            d = self.lidar.corridor(pts, forward)
+            return round(d, 3) if math.isfinite(d) else None
+
+        front, rear, width = self.lidar.car()
+        return {
+            "type": "scan",
+            "seq": seq,
+            "age_ms": int((time.monotonic() - stamp) * 1000),
+            "range_m": self.cfg["lidar"]["max_range_m"],
+            "car": [front, rear, width],
+            "front_m": dist(True),
+            "rear_m": dist(False),
+            "pts": (pts * 100).round().astype(int).ravel().tolist(),
+        }
+
+    def _lidar_tick(self) -> None:
+        err = self.lidar.error
+        if err != self._lidar_error:
+            if self._lidar_error != "starting" or err is not None:
+                level, msg = ("info", "LiDAR connected") if err is None else ("warn", f"LiDAR: {err}")
+                self.vehicle.event(level, msg)
+            self._lidar_error = err
+        if self.controller:
+            msg = self._scan_msg()
+            if msg:
+                self.controller.send(msg)
 
     async def tick_loop(self) -> None:
         s = self.cfg["server"]
         period = 1.0 / s["tick_hz"]
         status_every = max(1, round(s["tick_hz"] / s["status_hz"]))
+        scan_every = max(1, round(s["tick_hz"] / self.cfg["lidar"]["send_hz"]))
         n = 0
         next_t = time.monotonic()
         while True:
             self._tick()
+            if self.lidar is not None and n % scan_every == 0:
+                self._lidar_tick()
             self._flush_events()
             n += 1
             if self.controller and n % status_every == 0:

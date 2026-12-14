@@ -42,6 +42,23 @@ center_us = 1620              # pulse that makes the wheels point straight
 left_us = 1845                # pulse at full left  (steer = +1), centre + 225 us
 right_us = 1440               # pulse at full right (steer = -1), centre - 180 us
 
+[lidar]
+# RPLIDAR C1 over USB. Driver: ../../rplidar_c1 (install its udev rule for /dev/rplidar).
+# If the LiDAR is missing or unplugged the server keeps running and retries.
+enabled = true
+port = "/dev/rplidar"         # or "/dev/ttyUSB0" without the udev rule
+send_hz = 5.0                 # scans streamed to the app per second
+max_range_m = 4.0
+# Mounting: measure on the car, then check with rplidar_c1/canli_gorsel.py
+# (a box straight ahead must show up ahead of the car).
+mount_x_m = 0.08              # LiDAR centre ahead of the rear-axle centre
+mount_y_m = 0.0               # + = left
+mount_yaw_deg = 0.0
+# Car outline around the rear-axle centre: points inside it are dropped.
+car_front_m = 0.22
+car_rear_m = 0.05
+car_width_m = 0.134
+
 [motor]
 type = "stepper"
 step_pin = 17

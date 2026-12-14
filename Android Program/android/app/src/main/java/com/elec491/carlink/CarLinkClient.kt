@@ -35,6 +35,8 @@ data class LinkState(
     val stale: Boolean = false,
     /** Why the last connection ended (shown on the connect screen). */
     val error: String? = null,
+    /** The Pi streams LiDAR scans. */
+    val lidar: Boolean = false,
 )
 
 /**
@@ -53,6 +55,9 @@ class CarLinkClient(private val context: Context, private val scope: CoroutineSc
 
     private val _status = MutableStateFlow<VehicleStatus?>(null)
     val status: StateFlow<VehicleStatus?> = _status.asStateFlow()
+
+    private val _scan = MutableStateFlow<LidarScan?>(null)
+    val scan: StateFlow<LidarScan?> = _scan.asStateFlow()
 
     val events = MutableSharedFlow<Incoming.Event>(extraBufferCapacity = 32)
 
@@ -80,6 +85,7 @@ class CarLinkClient(private val context: Context, private val scope: CoroutineSc
         ws?.close(1000, "user disconnect")
         ws = null
         _status.value = null
+        _scan.value = null
         _link.update { LinkState(Phase.Disconnected, it.endpoint) }
     }
 
@@ -108,10 +114,11 @@ class CarLinkClient(private val context: Context, private val scope: CoroutineSc
             when (val m = Protocol.parse(text)) {
                 is Incoming.Welcome -> {
                     everConnected = true
-                    _link.update { it.copy(phase = Phase.Connected, error = null, stale = false) }
+                    _link.update { it.copy(phase = Phase.Connected, error = null, stale = false, lidar = m.lidar) }
                     startHeartbeat(gen)
                 }
                 is Incoming.Status -> _status.value = m.status
+                is Incoming.Scan -> _scan.value = m.scan.received(SystemClock.elapsedRealtime())
                 is Incoming.Event -> events.tryEmit(m)
                 is Incoming.HeartbeatAck -> {
                     val rtt = SystemClock.elapsedRealtime() - m.timeMs
@@ -138,6 +145,7 @@ class CarLinkClient(private val context: Context, private val scope: CoroutineSc
             heartbeatJob?.cancel()
             ws = null
             _status.value = null
+            _scan.value = null
             val fatal = code in setOf(
                 Protocol.CLOSE_BAD_HELLO, Protocol.CLOSE_WRONG_TOKEN,
                 Protocol.CLOSE_BUSY, Protocol.CLOSE_TAKEN_OVER,

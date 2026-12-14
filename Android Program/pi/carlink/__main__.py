@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .config import load_config, resolve_token
 from .control import ControlLink
+from .lidar import LidarFeed
 from .server import CarLinkServer
 from .vehicle import Vehicle
 
@@ -50,7 +51,10 @@ def main() -> None:
 
     control = ControlLink(cfg, mock=a.mock)
     control.start()
-    server = CarLinkServer(cfg, token, control, Vehicle(cfg))
+    lidar = LidarFeed(cfg, mock=a.mock) if cfg["lidar"]["enabled"] else None
+    if lidar:
+        lidar.start()
+    server = CarLinkServer(cfg, token, control, Vehicle(cfg), lidar)
 
     print(f"\n  CarLink {'(MOCK hardware) ' if a.mock else ''}listening on "
           f"ws://{_local_ip()}:{cfg['server']['port']}\n  Token: {token}   (from {source})\n", flush=True)
@@ -65,6 +69,8 @@ def main() -> None:
     try:
         asyncio.run(run())
     finally:
+        if lidar:
+            lidar.stop()
         control.stop()
         logging.getLogger("carlink").info("stopped")
 

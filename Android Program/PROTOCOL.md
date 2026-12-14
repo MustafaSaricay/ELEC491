@@ -9,7 +9,8 @@ Poses are vehicle-centre `[x_m, y_m, yaw_deg]` in the testbed frame.
 ## Handshake
 
 1. Phone → `{"type":"hello","v":1,"token":"<token>","device":"Pixel 8"}`. Must be the first frame, within 3 s.
-2. Pi → `{"type":"welcome","v":1,"manual_allowed":true,"heartbeat_timeout_s":0.5,"drive_timeout_s":0.3}`, then a `status`.
+2. Pi → `{"type":"welcome","v":1,"manual_allowed":true,"heartbeat_timeout_s":0.5,"drive_timeout_s":0.3,"lidar":true}`, then a `status`.
+   `lidar` is true when the Pi has a LiDAR configured; it then streams `scan` messages.
 
 The Pi refuses a connection by closing it with one of these codes (the app does not retry them):
 
@@ -38,7 +39,11 @@ The Pi refuses a connection by closing it with one of these codes (the app does 
 |---|---|
 | `{"type":"hb_ack","seq":12,"t":123456}` | reply to each `hb`; `t` echoed back so the phone can measure round-trip time |
 | `{"type":"status","state":"MANUAL","fault":null,"throttle":0.2,"steer":-0.2,"manual_allowed":true,"autonomy_available":false,"control_ok":true,"pose":null,"battery_v":null}` | 10 Hz and after every `cmd`. `throttle`/`steer` are the values the motor process **actually applied**. `fault` is the reason for the last automatic stop and is cleared by the next command. `pose` and `battery_v` stay null until localization and battery monitoring exist. |
-| `{"type":"event","level":"info"\|"warn"\|"error","msg":"..."}` | something the user should see (rejected command, failsafe stop, task finished) |
+| `{"type":"event","level":"info"\|"warn"\|"error","msg":"..."}` | something the user should see (rejected command, failsafe stop, task finished, LiDAR lost / reconnected) |
+| `{"type":"scan","seq":812,"age_ms":40,"range_m":4.0,"car":[0.22,0.05,0.134],"front_m":0.42,"rear_m":null,"pts":[x0,y0,x1,y1,...]}` | each new LiDAR scan, at most `lidar.send_hz` (5 Hz). `pts`: integer **centimetres** in the car frame (x forward, y left, origin at the rear-axle centre), points on the car itself removed. `car`: outline as [front, rear, width] metres around that origin. `front_m` / `rear_m`: bumper to the nearest obstacle in the straight lane ahead / behind (0.6 m long), null if clear. `age_ms`: scan age when sent. |
+
+When a LiDAR is configured, `status` also carries `"lidar":{"ok":true,"error":null,"hz":10.1}`
+(`ok` false and `error` set while the LiDAR is missing or unplugged; the Pi retries every 3 s).
 
 States: `IDLE`, `MANUAL`, `PARKING`, `SUMMONING`, `ESTOP`.
 

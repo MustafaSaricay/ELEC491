@@ -6,8 +6,9 @@ requires-python = ">=3.11"
 dependencies = ["websockets>=10.4"]
 
 [project.optional-dependencies]
-pi = ["gpiozero", "lgpio"]
-dev = ["pytest"]
+pi = ["gpiozero", "lgpio", "numpy", "pyserial"]
+lidar = ["numpy", "pyserial"]          # also needed for --mock LiDAR on a laptop
+dev = ["pytest", "numpy", "pyserial"]
 
 [build-system]
 requires = ["setuptools>=61"]

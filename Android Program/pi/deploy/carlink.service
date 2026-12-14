@@ -11,7 +11,7 @@ Wants=network-online.target
 [Service]
 User=pi
 Group=pi
-SupplementaryGroups=gpio
+SupplementaryGroups=gpio dialout
 WorkingDirectory=/home/pi/carlink/pi
 # -v: debug log (applied throttle / steering pulse on every change). Drop it for a quieter log.
 ExecStart=/home/pi/carlink/pi/.venv/bin/python -m carlink -v

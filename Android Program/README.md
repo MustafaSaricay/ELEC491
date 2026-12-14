@@ -40,7 +40,16 @@ With `-v` the server logs every throttle/steering value it would apply.
    - set `center_us` so the wheels point straight, and `left_us` / `right_us` to the steering limits (no servo buzzing at the ends);
    - raise `min_duty` until the slowest FORWARD press just turns the wheels;
    - set `invert = true` if FORWARD drives backwards.
-5. **Start at boot (optional):** see `pi/deploy/carlink.service`. It runs as a normal user, with the
+5. **LiDAR (RPLIDAR C1 over USB, optional).** The driver is in `../rplidar_c1/`; the server loads it from there.
+   ```bash
+   sudo usermod -aG dialout $USER                        # serial port access; log out and back in
+   sudo cp ../../rplidar_c1/99-rplidar.rules /etc/udev/rules.d/
+   sudo udevadm control --reload-rules && sudo udevadm trigger   # LiDAR appears as /dev/rplidar
+   .venv/bin/pip install -e '.[pi]'                      # numpy + pyserial
+   ```
+   Set the mounting position in the `[lidar]` section of `config.toml`, and `enabled = false` to run without one.
+   The app then shows a live top-down view of the scan (tap it to zoom). `--mock` simulates a LiDAR in a 2 × 2 m room.
+6. **Start at boot (optional):** see `pi/deploy/carlink.service`. It runs as a normal user, with the
    capability for real-time priority on the motor process.
 
 ## 3. Wi-Fi

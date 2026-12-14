@@ -39,6 +39,21 @@ DEFAULTS: dict = {
         "left_us": 1900,
         "right_us": 1100,
     },
+    "lidar": {
+        "enabled": False,
+        "port": "/dev/rplidar",       # udev symlink from rplidar_c1/99-rplidar.rules; else /dev/ttyUSB0
+        "baudrate": 460800,
+        "driver_dir": "",             # "" = the repository's rplidar_c1/ folder
+        "send_hz": 5.0,               # scans sent to the app per second
+        "max_range_m": 4.0,
+        "mount_x_m": 0.08,            # LiDAR centre ahead of the rear-axle centre
+        "mount_y_m": 0.0,             # + = left
+        "mount_yaw_deg": 0.0,         # LiDAR 0 deg relative to the car's forward direction (+ = counter-clockwise)
+        "clockwise": True,            # RPLIDAR angles grow clockwise
+        "car_front_m": 0.22,          # rear-axle centre to front bumper
+        "car_rear_m": 0.05,           # rear-axle centre to rear bumper
+        "car_width_m": 0.134,
+    },
     "motor": {
         "type": "dc",                 # "dc" or "stepper"
         # DC motor settings

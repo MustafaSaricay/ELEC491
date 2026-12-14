@@ -60,6 +60,7 @@ fun ControlScreen(vm: MainViewModel) {
     val status by vm.client.status.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val drive by vm.drive.collectAsStateWithLifecycle()
+    val scan by vm.client.scan.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
 
     // Leaving the app must never leave a drive button "held".
@@ -83,6 +84,9 @@ fun ControlScreen(vm: MainViewModel) {
             Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 if (showManual) {
                     SteeringPanel(drive.steer, online && !estopped, vm::setSteer, Modifier.weight(1f))
+                }
+                if (link.lidar) {
+                    LidarPanel(scan, st?.lidar, Modifier.weight(1.4f))
                 }
                 TaskPanel(
                     status = st,
