@@ -125,6 +125,6 @@ Lines with a bad checksum are ignored, which also covers the ESP32 boot log.
 | ESP32 → Pi | `S <seq> <servo_us> <steps_per_s> <flags>` | reply to every `C` with the applied (clamped) values. `flags` bit 0: the watchdog fired since the last command; bit 1: driver enabled |
 | ESP32 → Pi | `H carlink-esp32 <protocol>` | once after boot |
 
-The firmware clamps the servo pulse to 900–2100 µs and the speed to ±6000 steps/s, whatever the Pi sends.
+The firmware clamps the servo pulse to 800–2300 µs and the speed to ±6000 steps/s, whatever the Pi sends.
 `carlink_esp32/protocol.h` is the C++ side, and `pi/carlink/esp32.py` is the Python side. Change them together and bump `PROTOCOL_VERSION`.
 `host_test/test_protocol.cpp` tests the C++ parser on a laptop. `pi/tests/test_esp32.py` compiles it and checks that both sides agree.
