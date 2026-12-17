@@ -59,6 +59,17 @@ car_front_m = 0.22
 car_rear_m = 0.05
 car_width_m = 0.134
 
+[esp32]
+# ESP32 midlayer over USB: the Pi sends setpoints, the ESP32 drives the servo and
+# the stepper (firmware and wiring: ../esp32/README.md). With this on, the
+# [steering] pwm_channel and the [motor] pin numbers below are not used by the Pi;
+# the pins are set in the firmware's config.h instead. The calibration values
+# (pulse widths, steps/s, invert, hold_on_stop) still come from here.
+enabled = false
+port = "/dev/carlink-esp32"   # udev symlink from deploy/99-carlink-esp32.rules, or a /dev/serial/by-id/... path
+baudrate = 115200
+boot_timeout_s = 3.0
+
 [motor]
 type = "stepper"
 step_pin = 17

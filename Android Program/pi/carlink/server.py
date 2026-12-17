@@ -186,6 +186,8 @@ class CarLinkServer:
             steer=round(applied["steer"], 3),
             control_ok=self.vehicle.control_ok,
         )
+        if self.cfg["esp32"]["enabled"]:
+            st["esp32"] = {"ok": applied["hw_ok"], "resets": applied["hw_resets"]}
         if self.lidar is not None:
             _, _, _, hz = self.lidar.latest()
             st["lidar"] = {"ok": self.lidar.error is None, "error": self.lidar.error, "hz": round(hz, 1)}

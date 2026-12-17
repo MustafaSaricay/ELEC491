@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1270" viewBox="0 0 1100 1270" font-family="Helvetica, Arial, sans-serif">
+<title>ELEC 491 car: wiring, ESP32 midlayer with two TMC2209 drivers and two steppers</title>
+<style>
+ .h { font-size: 15px; font-weight: bold; fill: #1d1d1d; }
+ .t { font-size: 13px; fill: #1d1d1d; }
+ .s { font-size: 12px; fill: #555; }
+ .pin { font-size: 12px; font-family: Menlo, Consolas, monospace; fill: #1d1d1d; }
+ .pw { font-size: 12px; font-family: Menlo, Consolas, monospace; fill: #ffffff; }
+ .nc { font-size: 12px; font-family: Menlo, Consolas, monospace; fill: #9a9a9a; }
+ .net { font-size: 12px; font-weight: bold; fill: #c92a2a; }
+</style>
+<rect width="1100" height="1270" fill="#ffffff"/>
+<text class="h" x="40" y="38" text-anchor="start" style="font-size:18px">ELEC 491 car: wiring (ESP32 midlayer, two stepper motors)</text>
+<text class="s" x="40" y="56" text-anchor="start">ESP32 DevKit (WROOM-32) default pins from Android Program/esp32/carlink_esp32/config.h; recheck once the board model is confirmed.</text>
+<text class="s" x="40" y="72" text-anchor="start">Both BTT TMC2209 V1.3 drivers get the same STEP, DIR and EN signals, so both motors make exactly the same steps.</text>
+<rect x="40" y="170" width="170" height="110" rx="8" fill="#eaf3de" stroke="#3b6d11"/>
+<text class="h" x="125" y="210" text-anchor="middle">Raspberry Pi 5</text>
+<text class="s" x="125" y="230" text-anchor="middle">carlink server</text>
+<text class="s" x="125" y="246" text-anchor="middle">+ control process</text>
+<path d="M210 225 H290" fill="none" stroke="#8a8a8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="250" y="250" text-anchor="middle">USB</text>
+<text class="s" x="250" y="265" text-anchor="middle">5 V + serial</text>
+<rect x="300" y="110" width="210" height="520" rx="10" fill="#e6f1fb" stroke="#185fa5"/>
+<text class="h" x="405" y="138" text-anchor="middle">ESP32 DevKit</text>
+<text class="s" x="405" y="156" text-anchor="middle">WROOM-32 (assumed)</text>
+<rect x="292" y="211" width="16" height="28" rx="2" fill="#b5d4f4" stroke="#185fa5"/>
+<text class="s" x="316" y="229" text-anchor="start">USB</text>
+<text class="pin" x="494" y="174" text-anchor="end">GPIO13</text>
+<rect x="503" y="163" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="494" y="304" text-anchor="end">GPIO27</text>
+<rect x="503" y="293" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="494" y="484" text-anchor="end">GPIO25</text>
+<rect x="503" y="473" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="494" y="514" text-anchor="end">GPIO26</text>
+<rect x="503" y="503" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="316" y="564" text-anchor="start">GND</text>
+<rect x="293" y="553" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="316" y="599" text-anchor="start">3V3</text>
+<rect x="293" y="588" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<path d="M293 560 H275" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M275 560 V568 M266 568 H284 M269 572 H281 M272 576 H278" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M293 595 H275" fill="none" stroke="#c92a2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="net" x="268" y="591" text-anchor="end">3V3 → VIO</text>
+<text class="s" x="268" y="606" text-anchor="end">of both drivers</text>
+<rect x="660" y="125" width="200" height="100" rx="8" fill="#faeeda" stroke="#854f0b"/>
+<text class="h" x="760" y="150" text-anchor="middle">Steering servo</text>
+<text class="pin" x="670" y="174" text-anchor="start">signal</text>
+<text class="pin" x="670" y="209" text-anchor="start">GND</text>
+<text class="pin" x="850" y="174" text-anchor="end">V+</text>
+<path d="M517 170 H660" fill="none" stroke="#f08c00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M660 205 H635" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M635 205 V213 M626 213 H644 M629 217 H641 M632 221 H638" stroke="#222" stroke-width="2" fill="none"/>
+<text class="h" x="740" y="277" text-anchor="middle">TMC2209 #1</text>
+<rect x="660" y="285" width="160" height="240" rx="6" fill="#2b2b2b" stroke="#111"/>
+<circle cx="660" cy="300" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="300" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="330" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="330" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="360" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="360" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="390" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="390" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="420" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="420" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="450" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="450" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="480" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="480" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="510" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="510" r="5" fill="#d9d9d9" stroke="#888"/>
+<text class="pw" x="672" y="304" text-anchor="start">EN</text>
+<text class="pw" x="672" y="484" text-anchor="start">STEP</text>
+<text class="pw" x="672" y="514" text-anchor="start">DIR</text>
+<text class="nc" x="672" y="334" text-anchor="start">MS1 open</text>
+<text class="nc" x="672" y="364" text-anchor="start">MS2 open</text>
+<text class="nc" x="672" y="394" text-anchor="start">RX  n.c.</text>
+<text class="nc" x="672" y="424" text-anchor="start">TX  n.c.</text>
+<text class="nc" x="672" y="454" text-anchor="start">CLK n.c.</text>
+<text class="pw" x="808" y="304" text-anchor="end">VS</text>
+<text class="pw" x="808" y="334" text-anchor="end">GND</text>
+<text class="pw" x="808" y="364" text-anchor="end">A2</text>
+<text class="pw" x="808" y="394" text-anchor="end">A1</text>
+<text class="pw" x="808" y="424" text-anchor="end">B1</text>
+<text class="pw" x="808" y="454" text-anchor="end">B2</text>
+<text class="pw" x="808" y="484" text-anchor="end">VIO</text>
+<text class="pw" x="808" y="514" text-anchor="end">GND</text>
+<path d="M825 300 H840 V270 H915" fill="none" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="net" x="921" y="274" text-anchor="start">VS</text>
+<path d="M825 330 H915" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M915 330 V338 M906 338 H924 M909 342 H921 M912 346 H918" stroke="#222" stroke-width="2" fill="none"/>
+<circle cx="890" cy="270" r="5" fill="#e03131"/>
+<path d="M890 270 V296" stroke="#1d1d1d" stroke-width="2" fill="none"/>
+<path d="M879 296 H901" stroke="#1d1d1d" stroke-width="2.5" fill="none"/>
+<path d="M879 307 Q890 300 901 307" stroke="#1d1d1d" stroke-width="2.5" fill="none"/>
+<path d="M890 304 V330" stroke="#1d1d1d" stroke-width="2" fill="none"/>
+<text class="s" x="904" y="293" text-anchor="start">+</text>
+<circle cx="890" cy="330" r="5" fill="#222"/>
+<text class="t" x="878" y="294" text-anchor="end" style="font-weight:bold">C3</text>
+<path d="M825 480 H870" fill="none" stroke="#c92a2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="net" x="876" y="484" text-anchor="start">3V3</text>
+<path d="M825 510 H870" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M870 510 V518 M861 518 H879 M864 522 H876 M867 526 H873" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M825 360 H933" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="866" y="355" text-anchor="middle">green</text>
+<path d="M825 390 H912" fill="none" stroke="#f2c200" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="866" y="385" text-anchor="middle">yellow</text>
+<path d="M825 420 H912" fill="none" stroke="#c8c8c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="866" y="415" text-anchor="middle">white</text>
+<path d="M825 450 H933" fill="none" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="866" y="445" text-anchor="middle">red</text>
+<circle cx="965" cy="405" r="55" fill="#efefef" stroke="#5e5e5e"/>
+<text class="t" x="965" y="402" text-anchor="middle">Stepper</text>
+<text class="t" x="965" y="418" text-anchor="middle">motor 1</text>
+<text class="s" x="965" y="505" text-anchor="middle">coil A: green + yellow</text>
+<text class="s" x="965" y="521" text-anchor="middle">coil B: white + red</text>
+<text class="h" x="740" y="617" text-anchor="middle">TMC2209 #2</text>
+<rect x="660" y="625" width="160" height="240" rx="6" fill="#2b2b2b" stroke="#111"/>
+<circle cx="660" cy="640" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="640" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="670" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="670" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="700" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="700" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="730" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="730" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="760" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="760" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="790" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="790" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="820" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="820" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="660" cy="850" r="5" fill="#d9d9d9" stroke="#888"/>
+<circle cx="820" cy="850" r="5" fill="#d9d9d9" stroke="#888"/>
+<text class="pw" x="672" y="644" text-anchor="start">EN</text>
+<text class="pw" x="672" y="824" text-anchor="start">STEP</text>
+<text class="pw" x="672" y="854" text-anchor="start">DIR</text>
+<text class="nc" x="672" y="674" text-anchor="start">MS1 open</text>
+<text class="nc" x="672" y="704" text-anchor="start">MS2 open</text>
+<text class="nc" x="672" y="734" text-anchor="start">RX  n.c.</text>
+<text class="nc" x="672" y="764" text-anchor="start">TX  n.c.</text>
+<text class="nc" x="672" y="794" text-anchor="start">CLK n.c.</text>
+<text class="pw" x="808" y="644" text-anchor="end">VS</text>
+<text class="pw" x="808" y="674" text-anchor="end">GND</text>
+<text class="pw" x="808" y="704" text-anchor="end">A2</text>
+<text class="pw" x="808" y="734" text-anchor="end">A1</text>
+<text class="pw" x="808" y="764" text-anchor="end">B1</text>
+<text class="pw" x="808" y="794" text-anchor="end">B2</text>
+<text class="pw" x="808" y="824" text-anchor="end">VIO</text>
+<text class="pw" x="808" y="854" text-anchor="end">GND</text>
+<path d="M825 640 H840 V610 H915" fill="none" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="net" x="921" y="614" text-anchor="start">VS</text>
+<path d="M825 670 H915" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M915 670 V678 M906 678 H924 M909 682 H921 M912 686 H918" stroke="#222" stroke-width="2" fill="none"/>
+<circle cx="890" cy="610" r="5" fill="#e03131"/>
+<path d="M890 610 V636" stroke="#1d1d1d" stroke-width="2" fill="none"/>
+<path d="M879 636 H901" stroke="#1d1d1d" stroke-width="2.5" fill="none"/>
+<path d="M879 647 Q890 640 901 647" stroke="#1d1d1d" stroke-width="2.5" fill="none"/>
+<path d="M890 644 V670" stroke="#1d1d1d" stroke-width="2" fill="none"/>
+<text class="s" x="904" y="633" text-anchor="start">+</text>
+<circle cx="890" cy="670" r="5" fill="#222"/>
+<text class="t" x="878" y="634" text-anchor="end" style="font-weight:bold">C3</text>
+<path d="M825 820 H870" fill="none" stroke="#c92a2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="net" x="876" y="824" text-anchor="start">3V3</text>
+<path d="M825 850 H870" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M870 850 V858 M861 858 H879 M864 862 H876 M867 866 H873" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M825 700 H933" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="866" y="695" text-anchor="middle">green</text>
+<path d="M825 730 H912" fill="none" stroke="#f2c200" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="866" y="725" text-anchor="middle">yellow</text>
+<path d="M825 760 H912" fill="none" stroke="#c8c8c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="866" y="755" text-anchor="middle">white</text>
+<path d="M825 790 H933" fill="none" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="866" y="785" text-anchor="middle">red</text>
+<circle cx="965" cy="745" r="55" fill="#efefef" stroke="#5e5e5e"/>
+<text class="t" x="965" y="742" text-anchor="middle">Stepper</text>
+<text class="t" x="965" y="758" text-anchor="middle">motor 2</text>
+<text class="s" x="965" y="845" text-anchor="middle">coil A: green + yellow</text>
+<text class="s" x="965" y="861" text-anchor="middle">coil B: white + red</text>
+<path d="M517 300 H655" fill="none" stroke="#0ca678" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 300 V640 H655" fill="none" stroke="#0ca678" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="560" cy="300" r="5" fill="#0ca678"/>
+<path d="M517 480 H655" fill="none" stroke="#9c36b5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M585 480 V820 H655" fill="none" stroke="#9c36b5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="585" cy="480" r="5" fill="#9c36b5"/>
+<path d="M517 510 H655" fill="none" stroke="#5f3dc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M610 510 V850 H655" fill="none" stroke="#5f3dc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="610" cy="510" r="5" fill="#5f3dc4"/>
+<rect x="40" y="360" width="170" height="70" rx="8" fill="#fcebeb" stroke="#a32d2d"/>
+<text class="h" x="125" y="389" text-anchor="middle">Step-down 5.1 V</text>
+<text class="s" x="125" y="408" text-anchor="middle">Pi 5 + servo, 6 A+</text>
+<path d="M125 360 V280" fill="none" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="117" y="305" text-anchor="end">5 V + GND to</text>
+<text class="s" x="117" y="320" text-anchor="end">GPIO pins 2, 6</text>
+<path d="M125 300 H245" fill="none" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="125" cy="300" r="5" fill="#e03131"/>
+<path d="M245 300 V316" stroke="#1d1d1d" stroke-width="2" fill="none"/>
+<path d="M234 316 H256" stroke="#1d1d1d" stroke-width="2.5" fill="none"/>
+<path d="M234 327 Q245 320 256 327" stroke="#1d1d1d" stroke-width="2.5" fill="none"/>
+<path d="M245 324 V340" stroke="#1d1d1d" stroke-width="2" fill="none"/>
+<text class="s" x="259" y="313" text-anchor="start">+</text>
+<path d="M245 340 V348 M236 348 H254 M239 352 H251 M242 356 H248" stroke="#222" stroke-width="2" fill="none"/>
+<text class="t" x="140" y="328" text-anchor="start" style="font-weight:bold">C2</text>
+<text class="s" x="140" y="344" text-anchor="start">470 µF + 100 nF</text>
+<path d="M195 430 V445" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M195 445 V453 M186 453 H204 M189 457 H201 M192 461 H198" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M40 395 H20 V90 H1050 V170 H860" fill="none" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="1040" y="82" text-anchor="end">5.1 V from the step-down to servo V+</text>
+<circle cx="960" cy="170" r="5" fill="#e03131"/>
+<path d="M960 170 V183" stroke="#1d1d1d" stroke-width="2" fill="none"/>
+<path d="M949 183 H971" stroke="#1d1d1d" stroke-width="2.5" fill="none"/>
+<path d="M949 194 Q960 187 971 194" stroke="#1d1d1d" stroke-width="2.5" fill="none"/>
+<path d="M960 191 V205" stroke="#1d1d1d" stroke-width="2" fill="none"/>
+<text class="s" x="974" y="180" text-anchor="start">+</text>
+<path d="M960 205 V213 M951 213 H969 M954 217 H966 M957 221 H963" stroke="#222" stroke-width="2" fill="none"/>
+<text class="t" x="946" y="186" text-anchor="end" style="font-weight:bold">C1</text>
+<text class="s" x="946" y="200" text-anchor="end">1000 µF</text>
+<rect x="40" y="960" width="150" height="70" rx="8" fill="#fcebeb" stroke="#a32d2d"/>
+<text class="h" x="115" y="990" text-anchor="middle">Battery</text>
+<text class="s" x="115" y="1009" text-anchor="middle">main pack</text>
+<rect x="240" y="960" width="150" height="70" rx="8" fill="#fcebeb" stroke="#a32d2d"/>
+<text class="h" x="315" y="990" text-anchor="middle">EMS</text>
+<text class="s" x="315" y="1009" text-anchor="middle">battery management</text>
+<path d="M190 995 H240" fill="none" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M255 960 V700 H150 V430" fill="none" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M390 985 H470" fill="none" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="net" x="478" y="982" text-anchor="start">VS → TMC2209 #1 and #2</text>
+<text class="s" x="478" y="998" text-anchor="start">a separate wire pair to each driver</text>
+<path d="M390 1012 H440" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 1012 V1020 M431 1020 H449 M434 1024 H446 M437 1028 H443" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M40 1072 H66" fill="none" stroke="#f08c00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="72" y="1076" text-anchor="start">servo signal</text>
+<path d="M180 1072 H206" fill="none" stroke="#0ca678" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="212" y="1076" text-anchor="start">EN</text>
+<path d="M250 1072 H276" fill="none" stroke="#9c36b5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="282" y="1076" text-anchor="start">STEP</text>
+<path d="M334 1072 H360" fill="none" stroke="#5f3dc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="366" y="1076" text-anchor="start">DIR</text>
+<path d="M411 1072 H437" fill="none" stroke="#c92a2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="443" y="1076" text-anchor="start">3V3 logic</text>
+<path d="M530 1072 H556" fill="none" stroke="#e03131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="562" y="1076" text-anchor="start">power</text>
+<path d="M621 1072 H647" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="s" x="653" y="1076" text-anchor="start">ground</text>
+<path d="M725 1064 V1072 M716 1072 H734 M719 1076 H731 M722 1080 H728" stroke="#222" stroke-width="2" fill="none"/>
+<text class="s" x="741" y="1076" text-anchor="start">= common ground (join all at the EMS output)</text>
+<circle cx="46" cy="1094" r="5" fill="#222"/>
+<text class="s" x="58" y="1098" text-anchor="start">= wires joined here; wires that cross without a dot are not connected</text>
+<text class="t" x="40" y="1130" text-anchor="start">• Both drivers share STEP, DIR and EN from the ESP32, so the motors always make the same steps. The firmware does not change.</text>
+<text class="t" x="40" y="1152" text-anchor="start">• Same force: set both Vref pots to the same voltage. Each motor has its own driver, so each gets full current (two motors on one driver would split it).</text>
+<text class="t" x="40" y="1174" text-anchor="start">• Motors facing each other (left and right wheel)? Then one has to turn the other way: reverse motor 2 by swapping its green and yellow wires, with the power off.</text>
+<text class="t" x="40" y="1196" text-anchor="start">• C1 1000 µF / 16 V at the servo, C2 470 µF / 16 V + 100 nF at the Pi, one C3 100 µF / 35 V at each driver's VS. Never unplug a motor while VS is on.</text>
+<text class="t" x="40" y="1218" text-anchor="start">• MS1/MS2 open = 1/8 step on both drivers (steps_per_rev 1600). Check each motor's coil pairs with a multimeter before powering.</text>
+<text class="t" x="40" y="1240" text-anchor="start">• Two motors draw twice the VS current: the EMS output, its wires and fuse must carry it. Pi 5 on GPIO 2/4 (5 V) and 6 (GND), or USB-C.</text>
+</svg>

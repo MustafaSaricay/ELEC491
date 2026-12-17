@@ -8,6 +8,7 @@ Phone remote for the ELEC 491 parking car.
 ```
 android/   Kotlin + Jetpack Compose app (OkHttp WebSocket client)
 pi/        Python server: WebSocket + vehicle state machine + separate motor-control process
+esp32/     optional ESP32 firmware: the Pi sends setpoints over USB, the ESP32 drives servo + stepper
 PROTOCOL.md  message format and safety layers. Change both sides together.
 ```
 
@@ -16,7 +17,7 @@ PROTOCOL.md  message format and safety layers. Change both sides together.
 ```bash
 cd pi
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
-.venv/bin/python -m pytest              # 15 tests, ~6 s
+.venv/bin/python -m pytest              # 27 tests, ~8 s
 .venv/bin/python -m carlink --mock -v   # prints ws://<laptop-ip>:8770 and the token
 ```
 Open the app on a phone on the same Wi-Fi, enter the laptop's IP, port 8770 and the token.
@@ -49,7 +50,11 @@ With `-v` the server logs every throttle/steering value it would apply.
    ```
    Set the mounting position in the `[lidar]` section of `config.toml`, and `enabled = false` to run without one.
    The app then shows a live top-down view of the scan (tap it to zoom). `--mock` simulates a LiDAR in a 2 × 2 m room.
-6. **Start at boot (optional):** see `pi/deploy/carlink.service`. It runs as a normal user, with the
+6. **ESP32 motor midlayer (optional).** Instead of driving the servo and stepper from the Pi's GPIO,
+   the Pi can send setpoints over USB to an ESP32. The ESP32 then makes the pulses with hardware timers and stops the motor on its own
+   if the Pi goes quiet. To use it, flash `esp32/carlink_esp32`, plug the ESP32 into the Pi and set `[esp32] enabled = true`.
+   Wiring, flashing and the protocol are in [esp32/README.md](esp32/README.md).
+7. **Start at boot (optional):** see `pi/deploy/carlink.service`. It runs as a normal user, with the
    capability for real-time priority on the motor process.
 
 ## 3. Wi-Fi

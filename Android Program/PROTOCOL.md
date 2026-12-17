@@ -45,6 +45,8 @@ The Pi refuses a connection by closing it with one of these codes (the app does 
 When a LiDAR is configured, `status` also carries `"lidar":{"ok":true,"error":null,"hz":10.1}`
 (`ok` false and `error` set while the LiDAR is missing or unplugged; the Pi retries every 3 s).
 
+When the ESP32 motor midlayer is enabled (`[esp32] enabled = true`), `status` also carries `"esp32":{"ok":true,"resets":0}`. `ok` is false while the ESP32 is not answering; the motor is stopped then. `resets` counts ESP32 reboots while running, e.g. power dips. The Pi ↔ ESP32 serial protocol is in `esp32/README.md`.
+
 States: `IDLE`, `MANUAL`, `PARKING`, `SUMMONING`, `ESTOP`.
 
 ## Safety layers (outermost first)

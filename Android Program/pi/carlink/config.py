@@ -54,6 +54,12 @@ DEFAULTS: dict = {
         "car_rear_m": 0.05,           # rear-axle centre to rear bumper
         "car_width_m": 0.134,
     },
+    "esp32": {
+        "enabled": False,             # True: servo + stepper are driven by the ESP32 over USB, not Pi GPIO
+        "port": "/dev/carlink-esp32", # udev symlink from deploy/99-carlink-esp32.rules; or /dev/serial/by-id/...
+        "baudrate": 115200,
+        "boot_timeout_s": 3.0,        # how long startup waits for the ESP32 to answer
+    },
     "motor": {
         "type": "dc",                 # "dc" or "stepper"
         # DC motor settings

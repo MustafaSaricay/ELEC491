@@ -7,6 +7,11 @@ PWM / GPIO hardware and applies them at a fixed rate with its own watchdog:
 - parent process gone -> motor off and exit
 - |throttle| may only grow at `throttle_slew_per_s`; reductions are instant.
 
+- hardware link unhealthy (ESP32 not answering) -> throttle 0
+
+The hardware is either the Pi's own PWM / GPIO (hardware.py) or the ESP32
+midlayer over USB serial (esp32.py), chosen by [esp32] enabled.
+
 Later the encoder interrupts and the speed PID belong here as well.
 """
 
@@ -23,7 +28,8 @@ log = logging.getLogger("carlink.control")
 # Shared array layout (doubles).
 CMD_THROTTLE, CMD_STEER, CMD_STAMP, CMD_ESTOP = 0, 1, 2, 3
 OUT_THROTTLE, OUT_STEER, OUT_STALE, OUT_STAMP, OUT_OVERRUNS, OUT_READY = 4, 5, 6, 7, 8, 9
-SHM_SIZE = 10
+OUT_HW_OK, OUT_HW_RESETS = 10, 11
+SHM_SIZE = 12
 
 
 def _clamp(x: float, lim: float) -> float:
@@ -69,7 +75,14 @@ def control_main(shm, stop_event, cfg: dict, mock: bool, log_level: int) -> None
 
     from .hardware import Hardware, MockHardware
 
-    hw = MockHardware(cfg) if mock else Hardware(cfg)
+    if mock:
+        hw = MockHardware(cfg)
+    elif cfg["esp32"]["enabled"]:
+        from .esp32 import EspHardware
+
+        hw = EspHardware(cfg)
+    else:
+        hw = Hardware(cfg)
     period = 1.0 / c["rate_hz"]
     throttle = 0.0
     overruns = 0
@@ -82,7 +95,10 @@ def control_main(shm, stop_event, cfg: dict, mock: bool, log_level: int) -> None
             with shm.get_lock():
                 cmd_t, cmd_s, stamp, estop = shm[CMD_THROTTLE], shm[CMD_STEER], shm[CMD_STAMP], shm[CMD_ESTOP]
             stale = now - stamp > c["cmd_timeout_s"]
-            if estop or stale:
+            # An unhealthy ESP32 link has already stopped the motor (its watchdog):
+            # restart from zero so the slew limiter ramps up again once it is back.
+            hw_ok = getattr(hw, "healthy", True)
+            if estop or stale or not hw_ok:
                 throttle = 0.0
             else:
                 target = _clamp(cmd_t, c["max_throttle"])
@@ -92,6 +108,7 @@ def control_main(shm, stop_event, cfg: dict, mock: bool, log_level: int) -> None
             with shm.get_lock():
                 shm[OUT_THROTTLE], shm[OUT_STEER] = throttle, steer
                 shm[OUT_STALE], shm[OUT_STAMP], shm[OUT_OVERRUNS] = float(stale), now, overruns
+                shm[OUT_HW_OK], shm[OUT_HW_RESETS] = float(hw_ok), getattr(hw, "resets", 0)
             next_t += period
             delay = next_t - time.monotonic()
             if delay > 0:
@@ -146,6 +163,8 @@ class ControlLink:
             "stale": bool(s[OUT_STALE]),
             "age": time.monotonic() - s[OUT_STAMP],
             "overruns": int(s[OUT_OVERRUNS]),
+            "hw_ok": bool(s[OUT_HW_OK]),
+            "hw_resets": int(s[OUT_HW_RESETS]),
         }
 
     def alive(self) -> bool:
@@ -157,7 +176,10 @@ class ControlLink:
         if self._forced_off or self.mock:
             return
         self._forced_off = True
-        from .hardware import force_motor_off
+        if self.cfg["esp32"]["enabled"]:
+            from .esp32 import force_motor_off
+        else:
+            from .hardware import force_motor_off
 
         force_motor_off(self.cfg)
 

@@ -1,0 +1,13 @@
+# Stable name for the ESP32 motor controller: /dev/carlink-esp32
+#
+# The RPLIDAR adapter and many ESP32 DevKits use the same USB-serial chip
+# (CP2102, 10c4:ea60), so match on the serial number:
+#   1. plug in only the ESP32 and run
+#        udevadm info -a -n /dev/ttyUSB0 | grep -m1 'ATTRS{serial}'
+#   2. put that value below (and add ATTRS{serial}=="<lidar serial>" to
+#      rplidar_c1/99-rplidar.rules, otherwise /dev/rplidar may point at the ESP32);
+#   3. sudo cp 99-carlink-esp32.rules /etc/udev/rules.d/
+#      sudo udevadm control --reload-rules && sudo udevadm trigger
+#
+# CH340 boards: idVendor 1a86, idProduct 7523. ESP32-S3/C3 native USB: 303a, 1001 (ttyACM*).
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="PUT-ESP32-SERIAL-HERE", MODE:="0666", SYMLINK+="carlink-esp32"
