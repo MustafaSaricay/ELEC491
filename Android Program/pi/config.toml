@@ -35,12 +35,12 @@ chip_match = "1f00098000.pwm" # device name used for auto-detection
 pwm_channel = 2               # GPIO18
 frequency_hz = 50
 # Chassis is skewed: straight is the old "Left 30%" pulse (1500 + 0.3 * 400).
-# Left range is 45% of the earlier +-500 us (+-45 deg) range: +225 us, about
-# 20 deg of servo horn (standard servo: 2000 us / 180 deg = 11.1 us/deg).
-# Right is 80% of that: -180 us, about 16 deg.
+# Left range is +340 us, about 31 deg of servo horn (standard servo:
+# 2000 us / 180 deg = 11.1 us/deg); widened 1.5x from the earlier +225 us.
+# Right is 80% of that: -270 us, about 24 deg.
 center_us = 1620              # pulse that makes the wheels point straight
-left_us = 1845                # pulse at full left  (steer = +1), centre + 225 us
-right_us = 1440               # pulse at full right (steer = -1), centre - 180 us
+left_us = 1960                # pulse at full left  (steer = +1), centre + 340 us
+right_us = 1350               # pulse at full right (steer = -1), centre - 270 us
 
 [lidar]
 # RPLIDAR C1 over USB. Driver: ../../rplidar_c1 (install its udev rule for /dev/rplidar).
