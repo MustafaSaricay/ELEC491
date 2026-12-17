@@ -35,13 +35,13 @@ chip_match = "1f00098000.pwm" # device name used for auto-detection
 pwm_channel = 2               # GPIO18
 frequency_hz = 50
 # Chassis is skewed: straight is the old "Left 30%" pulse (1500 + 0.3 * 400).
-# Left range is +915 us, about 82 deg of servo horn (standard servo:
-# 2000 us / 180 deg = 11.1 us/deg). Right is 80% of that: -720 us, about 65 deg.
-# Left is past the usual 500-2500 us servo pulse range: check for buzzing.
-# The ESP32 firmware clamps pulses to 500-2600 us (config.h).
+# Left range is +455 us, about 41 deg of servo horn (standard servo:
+# 2000 us / 180 deg = 11.1 us/deg). Right is 80% of that: -360 us, about 32 deg.
+# Tested limit: about 50% of the +915/-720 us range tried on the car; do not widen.
+# The ESP32 firmware clamps pulses to 900-2100 us (config.h).
 center_us = 1620              # pulse that makes the wheels point straight
-left_us = 2535                # pulse at full left  (steer = +1), centre + 915 us
-right_us = 900                # pulse at full right (steer = -1), centre - 720 us
+left_us = 2075                # pulse at full left  (steer = +1), centre + 455 us
+right_us = 1260               # pulse at full right (steer = -1), centre - 360 us
 
 [lidar]
 # RPLIDAR C1 over USB. Driver: ../../rplidar_c1 (install its udev rule for /dev/rplidar).

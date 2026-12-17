@@ -19,8 +19,8 @@
 
 // ---- Safety ------------------------------------------------------------------
 #define WATCHDOG_MS 250     // no valid command for this long -> motor off
-#define SERVO_MIN_US 500    // pulses outside this range are clamped
-#define SERVO_MAX_US 2600
+#define SERVO_MIN_US 900    // pulses outside this range are clamped
+#define SERVO_MAX_US 2100
 #define MAX_SPS 6000        // hard cap on |steps/s|, whatever the Pi asks for
 
 // ---- Stepper timing ------------------------------------------------------------
