@@ -1,0 +1,519 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1338" viewBox="0 0 1560 1338" font-family="Helvetica, Arial, sans-serif">
+<title>ELEC 491 car: single-layer board, pinout</title>
+<style>
+ .h { font-size: 15px; font-weight: bold; fill: #1d1d1d; }
+ .t { font-size: 12.5px; fill: #1d1d1d; }
+ .s { font-size: 12px; fill: #555; }
+ .s2 { font-size: 11px; fill: #666; }
+ .pin { font-size: 12px; font-family: Menlo, Consolas, monospace; fill: #1d1d1d; }
+ .pw { font-size: 11px; font-family: Menlo, Consolas, monospace; fill: #fff; font-weight: bold; }
+ .nc { font-size: 11px; font-family: Menlo, Consolas, monospace; fill: #9a9a9a; }
+ .net { font-size: 12px; font-weight: bold; font-family: Menlo, Consolas, monospace; }
+ .mapw { font-size: 13px; fill: #dff; font-weight: bold; }
+ .mapb { font-size: 12px; fill: #fff; font-weight: bold; }
+</style>
+<rect width="1560" height="1338" fill="#ffffff"/>
+<text class="h" x="40.0" y="40.0" text-anchor="start" style="font-size:20px">ELEC 491 car: single-layer board, pinout</text>
+<text class="s" x="40.0" y="62.0" text-anchor="start">Concept board (esp32_pcb_1layer.svg). These pins DIFFER from the current config.h: each driver has its own STEP / DIR / EN, and I²C / PING use other GPIOs.</text>
+<text class="s" x="40.0" y="79.0" text-anchor="start">Pin 1 of every connector is the square pad (■). Cards list pins in the order they sit on the board.</text>
+<text class="h" x="325.0" y="128.0" text-anchor="middle">U1  ESP32 DevKit V1 (socket)</text>
+<text class="s" x="325.0" y="144.0" text-anchor="middle">top view, antenna up, USB down</text>
+<rect x="250" y="154" width="150" height="430" rx="8" fill="#e6f1fb" stroke="#185fa5"/>
+<rect x="270" y="160" width="110" height="34" rx="3" fill="#cfe2f6" stroke="#185fa5" stroke-dasharray="4 3"/>
+<text class="s" x="325.0" y="181.0" text-anchor="middle">antenna</text>
+<rect x="309.0" y="572" width="32" height="16" rx="2" fill="#b5d4f4" stroke="#185fa5"/>
+<text class="s" x="325.0" y="604.0" text-anchor="middle">USB → Pi 5 (power + serial)</text>
+<rect x="243" y="203" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="214.0" text-anchor="start">EN</text>
+<text class="nc" x="236.0" y="214.0" text-anchor="end">not used</text>
+<rect x="243" y="227" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="238.0" text-anchor="start">VP</text>
+<text class="nc" x="236.0" y="238.0" text-anchor="end">not used</text>
+<rect x="243" y="251" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="262.0" text-anchor="start">VN</text>
+<text class="nc" x="236.0" y="262.0" text-anchor="end">not used</text>
+<rect x="243" y="275" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="286.0" text-anchor="start">D34</text>
+<text class="nc" x="236.0" y="286.0" text-anchor="end">not used</text>
+<rect x="243" y="299" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="310.0" text-anchor="start">D35</text>
+<text class="nc" x="236.0" y="310.0" text-anchor="end">not used</text>
+<rect x="243" y="323" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="334.0" text-anchor="start">D32</text>
+<path d="M243 330 H220" stroke="#5b3fd1" stroke-width="3"/>
+<text class="net" x="214.0" y="328.0" text-anchor="end" style="fill:#5b3fd1">GPIO32  DIR2</text>
+<text class="s2" x="214.0" y="340.0" text-anchor="end">U3 DIR</text>
+<rect x="243" y="347" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="358.0" text-anchor="start">D33</text>
+<path d="M243 354 H220" stroke="#9b36c9" stroke-width="3"/>
+<text class="net" x="214.0" y="352.0" text-anchor="end" style="fill:#9b36c9">GPIO33  STEP2</text>
+<text class="s2" x="214.0" y="364.0" text-anchor="end">U3 STEP</text>
+<rect x="243" y="371" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="382.0" text-anchor="start">D25</text>
+<path d="M243 378 H220" stroke="#0f9d74" stroke-width="3"/>
+<text class="net" x="214.0" y="376.0" text-anchor="end" style="fill:#0f9d74">GPIO25  EN2</text>
+<text class="s2" x="214.0" y="388.0" text-anchor="end">U3 EN (+R2 pull-up)</text>
+<rect x="243" y="395" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="406.0" text-anchor="start">D26</text>
+<path d="M243 402 H220" stroke="#1c6fd1" stroke-width="3"/>
+<text class="net" x="214.0" y="400.0" text-anchor="end" style="fill:#1c6fd1">GPIO26  SDA1</text>
+<text class="s2" x="214.0" y="412.0" text-anchor="end">J7 AS5600 #2</text>
+<rect x="243" y="419" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="430.0" text-anchor="start">D27</text>
+<path d="M243 426 H220" stroke="#1c6fd1" stroke-width="3"/>
+<text class="net" x="214.0" y="424.0" text-anchor="end" style="fill:#1c6fd1">GPIO27  SCL1</text>
+<text class="s2" x="214.0" y="436.0" text-anchor="end">J7 AS5600 #2</text>
+<rect x="243" y="443" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="454.0" text-anchor="start">D14</text>
+<text class="nc" x="236.0" y="454.0" text-anchor="end">not used</text>
+<rect x="243" y="467" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="478.0" text-anchor="start">D12</text>
+<text class="nc" x="236.0" y="478.0" text-anchor="end">not used</text>
+<rect x="243" y="491" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="502.0" text-anchor="start">D13</text>
+<path d="M243 498 H220" stroke="#e8890c" stroke-width="3"/>
+<text class="net" x="214.0" y="496.0" text-anchor="end" style="fill:#e8890c">GPIO13  SERVO</text>
+<text class="s2" x="214.0" y="508.0" text-anchor="end">J8 servo</text>
+<rect x="243" y="515" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="526.0" text-anchor="start">GND</text>
+<path d="M243 522 H220" stroke="#1d1d1d" stroke-width="3"/>
+<text class="net" x="214.0" y="520.0" text-anchor="end" style="fill:#1d1d1d">GND</text>
+<text class="s2" x="214.0" y="532.0" text-anchor="end"></text>
+<rect x="243" y="539" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="262.0" y="550.0" text-anchor="start">VIN</text>
+<text class="nc" x="236.0" y="550.0" text-anchor="end">not used</text>
+<rect x="393" y="203" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="214.0" text-anchor="end">D23</text>
+<path d="M407 210 H430" stroke="#1c6fd1" stroke-width="3"/>
+<text class="net" x="436.0" y="208.0" text-anchor="start" style="fill:#1c6fd1">GPIO23  SDA0</text>
+<text class="s2" x="436.0" y="220.0" text-anchor="start">J5 MPU9250, J6 AS5600 #1</text>
+<rect x="393" y="227" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="238.0" text-anchor="end">D22</text>
+<path d="M407 234 H430" stroke="#1c6fd1" stroke-width="3"/>
+<text class="net" x="436.0" y="232.0" text-anchor="start" style="fill:#1c6fd1">GPIO22  SCL0</text>
+<text class="s2" x="436.0" y="244.0" text-anchor="start">J5 MPU9250, J6 AS5600 #1</text>
+<rect x="393" y="251" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="262.0" text-anchor="end">TX0</text>
+<text class="nc" x="414.0" y="262.0" text-anchor="start">not used</text>
+<rect x="393" y="275" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="286.0" text-anchor="end">RX0</text>
+<text class="nc" x="414.0" y="286.0" text-anchor="start">not used</text>
+<rect x="393" y="299" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="310.0" text-anchor="end">D21</text>
+<path d="M407 306 H430" stroke="#0f9d74" stroke-width="3"/>
+<text class="net" x="436.0" y="304.0" text-anchor="start" style="fill:#0f9d74">GPIO21  EN1</text>
+<text class="s2" x="436.0" y="316.0" text-anchor="start">U2 EN (+R1 pull-up)</text>
+<rect x="393" y="323" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="334.0" text-anchor="end">D19</text>
+<path d="M407 330 H430" stroke="#9b36c9" stroke-width="3"/>
+<text class="net" x="436.0" y="328.0" text-anchor="start" style="fill:#9b36c9">GPIO19  STEP1</text>
+<text class="s2" x="436.0" y="340.0" text-anchor="start">U2 STEP</text>
+<rect x="393" y="347" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="358.0" text-anchor="end">D18</text>
+<path d="M407 354 H430" stroke="#5b3fd1" stroke-width="3"/>
+<text class="net" x="436.0" y="352.0" text-anchor="start" style="fill:#5b3fd1">GPIO18  DIR1</text>
+<text class="s2" x="436.0" y="364.0" text-anchor="start">U2 DIR</text>
+<rect x="393" y="371" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="382.0" text-anchor="end">D5</text>
+<path d="M407 378 H430" stroke="#0f8a99" stroke-width="3"/>
+<text class="net" x="436.0" y="376.0" text-anchor="start" style="fill:#0f8a99">GPIO5  P1L</text>
+<text class="s2" x="436.0" y="388.0" text-anchor="start">PING front (J1) via divider</text>
+<rect x="393" y="395" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="406.0" text-anchor="end">TX2</text>
+<path d="M407 402 H430" stroke="#0f8a99" stroke-width="3"/>
+<text class="net" x="436.0" y="400.0" text-anchor="start" style="fill:#0f8a99">GPIO17  P2L</text>
+<text class="s2" x="436.0" y="412.0" text-anchor="start">PING rear (J2) via divider</text>
+<rect x="393" y="419" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="430.0" text-anchor="end">RX2</text>
+<path d="M407 426 H430" stroke="#0f8a99" stroke-width="3"/>
+<text class="net" x="436.0" y="424.0" text-anchor="start" style="fill:#0f8a99">GPIO16  P3L</text>
+<text class="s2" x="436.0" y="436.0" text-anchor="start">PING left (J3) via divider</text>
+<rect x="393" y="443" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="454.0" text-anchor="end">D4</text>
+<path d="M407 450 H430" stroke="#0f8a99" stroke-width="3"/>
+<text class="net" x="436.0" y="448.0" text-anchor="start" style="fill:#0f8a99">GPIO4  P4L</text>
+<text class="s2" x="436.0" y="460.0" text-anchor="start">PING right (J4) via divider</text>
+<rect x="393" y="467" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="478.0" text-anchor="end">D2</text>
+<text class="nc" x="414.0" y="478.0" text-anchor="start">not used</text>
+<rect x="393" y="491" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="502.0" text-anchor="end">D15</text>
+<text class="nc" x="414.0" y="502.0" text-anchor="start">not used</text>
+<rect x="393" y="515" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="526.0" text-anchor="end">GND</text>
+<path d="M407 522 H430" stroke="#1d1d1d" stroke-width="3"/>
+<text class="net" x="436.0" y="520.0" text-anchor="start" style="fill:#1d1d1d">GND</text>
+<text class="s2" x="436.0" y="532.0" text-anchor="start"></text>
+<rect x="393" y="539" width="14" height="14" rx="2" fill="#fff" stroke="#185fa5"/>
+<text class="pin" x="388.0" y="550.0" text-anchor="end">3V3</text>
+<path d="M407 546 H430" stroke="#d42a2a" stroke-width="3"/>
+<text class="net" x="436.0" y="544.0" text-anchor="start" style="fill:#d42a2a">+3.3 V</text>
+<text class="s2" x="436.0" y="556.0" text-anchor="start">+3.3 V out → sensors, driver VIO</text>
+<text class="h" x="1110.0" y="128.0" text-anchor="middle">Board map (component side, top view)</text>
+<rect x="709.344262295082" y="144.0" width="801.311475409836" height="470.0" rx="6" fill="#1f4d36" stroke="#0e2a1d" stroke-width="2"/>
+<circle cx="732.4590163934427" cy="167.11475409836066" r="8.475409836065575" fill="#fff"/>
+<circle cx="1483.688524590164" cy="167.11475409836066" r="8.475409836065575" fill="#fff"/>
+<circle cx="732.4590163934427" cy="587.032786885246" r="8.475409836065575" fill="#fff"/>
+<circle cx="1483.688524590164" cy="587.032786885246" r="8.475409836065575" fill="#fff"/>
+<rect x="1021.3934426229508" y="301.95081967213116" width="181.0655737704918" height="304.344262295082" rx="3" fill="#2d6a4c" stroke="#cfe" stroke-dasharray="4 3"/>
+<text class="mapw" x="1111.9" y="459.1" text-anchor="middle">U1</text>
+<rect x="1256.3934426229507" y="294.24590163934425" width="92.45901639344262" height="130.98360655737704" rx="3" fill="#2d6a4c" stroke="#cfe" stroke-dasharray="4 3"/>
+<text class="mapw" x="1302.6" y="364.7" text-anchor="middle">U2</text>
+<rect x="871.1475409836066" y="294.24590163934425" width="92.45901639344262" height="130.98360655737704" rx="3" fill="#2d6a4c" stroke="#cfe" stroke-dasharray="4 3"/>
+<text class="mapw" x="917.4" y="364.7" text-anchor="middle">U3</text>
+<line x1="1264.0983606557377" y1="459.9016393442623" x2="1264.0983606557377" y2="506.1311475409836" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="1264.0983606557377" y1="521.5409836065573" x2="1264.0983606557377" y2="567.7704918032787" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="1287.2131147540983" y1="459.9016393442623" x2="1287.2131147540983" y2="506.1311475409836" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="1287.2131147540983" y1="521.5409836065573" x2="1287.2131147540983" y2="567.7704918032787" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="1310.327868852459" y1="459.9016393442623" x2="1310.327868852459" y2="506.1311475409836" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="1310.327868852459" y1="521.5409836065573" x2="1310.327868852459" y2="567.7704918032787" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="1333.4426229508197" y1="459.9016393442623" x2="1333.4426229508197" y2="506.1311475409836" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="1333.4426229508197" y1="521.5409836065573" x2="1333.4426229508197" y2="567.7704918032787" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="1302.622950819672" y1="328.91803278688525" x2="1302.622950819672" y2="375.1475409836066" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="917.377049180328" y1="328.91803278688525" x2="917.377049180328" y2="375.1475409836066" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="1418.1967213114754" y1="236.45901639344262" x2="1418.1967213114754" y2="251.8688524590164" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="801.8032786885246" y1="413.672131147541" x2="801.8032786885246" y2="429.08196721311475" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<line x1="948.1967213114755" y1="544.655737704918" x2="979.016393442623" y2="544.655737704918" stroke="#c9b27c" stroke-width="6.163934426229509" stroke-linecap="round" opacity="0.8"/>
+<rect x="1021.3934426229508" y="301.95081967213116" width="181.0655737704918" height="65.49180327868852" fill="none" stroke="#cfe" stroke-dasharray="2 3"/>
+<rect x="1468.27868852459" y="325.0655737704918" width="26.9672131147541" height="73.19672131147541" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="1474.44262295082" y="331.2295081967213" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="1479.8360655737706" cy="352.0327868852459" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1479.8360655737706" cy="367.44262295081967" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1479.8360655737706" cy="382.8524590163935" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="1464.3" y="365.7" text-anchor="end">J12</text>
+<rect x="1406.6393442622953" y="325.0655737704918" width="26.9672131147541" height="73.19672131147541" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="1412.8032786885246" y="331.2295081967213" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="1418.1967213114754" cy="352.0327868852459" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1418.1967213114754" cy="367.44262295081967" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1418.1967213114754" cy="382.8524590163935" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="1420.1" y="320.1" text-anchor="middle">J15</text>
+<rect x="728.6065573770492" y="325.0655737704918" width="26.9672131147541" height="73.19672131147541" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="734.7704918032787" y="331.2295081967213" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="740.1639344262295" cy="352.0327868852459" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="740.1639344262295" cy="367.44262295081967" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="740.1639344262295" cy="382.8524590163935" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="759.6" y="365.7" text-anchor="start">J13</text>
+<rect x="1464.4262295081967" y="221.04918032786884" width="34.67213114754098" height="65.49180327868852" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="1470.5901639344263" y="227.21311475409837" width="18.491803278688526" height="18.491803278688526" fill="#f6d365"/>
+<circle cx="1479.8360655737706" cy="267.27868852459017" r="9.245901639344263" fill="#f6d365"/>
+<text class="mapb" x="1460.4" y="257.8" text-anchor="end">J10</text>
+<rect x="724.7540983606558" y="398.2622950819672" width="34.67213114754098" height="65.49180327868852" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="730.9180327868852" y="404.42622950819674" width="18.491803278688526" height="18.491803278688526" fill="#f6d365"/>
+<circle cx="740.1639344262295" cy="444.4918032786885" r="9.245901639344263" fill="#f6d365"/>
+<text class="mapb" x="763.4" y="435.0" text-anchor="start">J11</text>
+<rect x="1468.27868852459" y="386.70491803278685" width="26.9672131147541" height="57.786885245901644" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="1474.44262295082" y="392.86885245901635" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="1479.8360655737706" cy="413.672131147541" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1479.8360655737706" cy="429.08196721311475" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="1464.3" y="419.6" text-anchor="end">J1</text>
+<rect x="1468.27868852459" y="448.344262295082" width="26.9672131147541" height="57.786885245901644" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="1474.44262295082" y="454.5081967213115" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="1479.8360655737706" cy="475.3114754098361" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1479.8360655737706" cy="490.72131147540983" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="1464.3" y="481.2" text-anchor="end">J2</text>
+<rect x="1468.27868852459" y="509.9836065573771" width="26.9672131147541" height="42.37704918032787" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="1474.44262295082" y="516.1475409836065" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="1479.8360655737706" cy="536.9508196721312" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="1464.3" y="535.2" text-anchor="end">J14</text>
+<rect x="1275.655737704918" y="579.327868852459" width="57.786885245901644" height="26.9672131147541" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="1281.8196721311476" y="585.4918032786885" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="1302.622950819672" cy="590.8852459016393" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1318.032786885246" cy="590.8852459016393" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="1304.5" y="574.3" text-anchor="middle">J3</text>
+<rect x="1345.0" y="579.327868852459" width="57.786885245901644" height="26.9672131147541" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="1351.1639344262296" y="585.4918032786885" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="1371.967213114754" cy="590.8852459016393" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1387.377049180328" cy="590.8852459016393" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="1373.9" y="574.3" text-anchor="middle">J4</text>
+<rect x="1129.2622950819673" y="155.55737704918033" width="73.19672131147541" height="26.9672131147541" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="1135.426229508197" y="161.72131147540983" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="1156.2295081967213" cy="167.11475409836066" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1171.6393442622953" cy="167.11475409836066" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1187.049180327869" cy="167.11475409836066" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="1165.9" y="195.5" text-anchor="middle">J5</text>
+<rect x="1214.016393442623" y="155.55737704918033" width="73.19672131147541" height="26.9672131147541" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="1220.1803278688526" y="161.72131147540983" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="1240.9836065573772" cy="167.11475409836066" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1256.3934426229507" cy="167.11475409836066" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="1271.8032786885246" cy="167.11475409836066" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="1250.6" y="195.5" text-anchor="middle">J6</text>
+<rect x="728.6065573770492" y="471.45901639344265" width="26.9672131147541" height="73.19672131147541" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="734.7704918032787" y="477.62295081967216" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="740.1639344262295" cy="498.42622950819674" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="740.1639344262295" cy="513.8360655737705" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="740.1639344262295" cy="529.2459016393443" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="759.6" y="512.1" text-anchor="start">J7</text>
+<rect x="790.2459016393443" y="579.327868852459" width="57.786885245901644" height="26.9672131147541" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="796.4098360655738" y="585.4918032786885" width="10.786885245901638" height="10.786885245901638" fill="#f6d365"/>
+<circle cx="817.2131147540983" cy="590.8852459016393" r="5.393442622950819" fill="#f6d365"/>
+<circle cx="832.6229508196722" cy="590.8852459016393" r="5.393442622950819" fill="#f6d365"/>
+<text class="mapb" x="819.1" y="574.3" text-anchor="middle">J8</text>
+<rect x="863.4426229508197" y="567.7704918032787" width="65.49180327868852" height="34.67213114754098" rx="2" fill="#f6d365" fill-opacity="0.25" stroke="#f6d365" stroke-width="1.5"/>
+<rect x="869.6065573770492" y="573.9344262295082" width="18.491803278688526" height="18.491803278688526" fill="#f6d365"/>
+<circle cx="909.672131147541" cy="583.1803278688525" r="9.245901639344263" fill="#f6d365"/>
+<text class="mapb" x="896.2" y="562.8" text-anchor="middle">J9</text>
+<text class="h" x="40.0" y="656.0" text-anchor="start" style="font-size:17px">Connectors</text>
+<rect x="40" y="664.0" width="365" height="108" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="52.0" y="686.0" text-anchor="start">J9  5.1 V in (servo)</text>
+<text class="pin" x="54.0" y="710.0" text-anchor="start">■ 1</text>
+<rect x="88" y="699.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="110.0" y="710.0" text-anchor="middle">+</text>
+<text class="t" x="140.0" y="710.0" text-anchor="start">+5.1 V input</text>
+<text class="pin" x="54.0" y="730.0" text-anchor="start">  2</text>
+<rect x="88" y="719.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="110.0" y="730.0" text-anchor="middle">−</text>
+<text class="t" x="140.0" y="730.0" text-anchor="start">ground</text>
+<text class="s2" x="54.0" y="752.0" text-anchor="start">From the 5.1 V step-down: servo and C1.</text>
+<rect x="423" y="664.0" width="365" height="108" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="435.0" y="686.0" text-anchor="start">J10  VS 1 (EMS)</text>
+<text class="pin" x="437.0" y="710.0" text-anchor="start">■ 1</text>
+<rect x="471" y="699.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="493.0" y="710.0" text-anchor="middle">VS</text>
+<text class="t" x="523.0" y="710.0" text-anchor="start">motor supply +, to U2 VS</text>
+<text class="pin" x="437.0" y="730.0" text-anchor="start">  2</text>
+<rect x="471" y="719.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="493.0" y="730.0" text-anchor="middle">GND</text>
+<text class="t" x="523.0" y="730.0" text-anchor="start">motor supply −, to U2 GND</text>
+<text class="s2" x="437.0" y="752.0" text-anchor="start">Motor supply for U2 (motor 1), from the EMS.</text>
+<rect x="806" y="664.0" width="365" height="108" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="818.0" y="686.0" text-anchor="start">J11  VS 2 (EMS)</text>
+<text class="pin" x="820.0" y="710.0" text-anchor="start">■ 1</text>
+<rect x="854" y="699.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="876.0" y="710.0" text-anchor="middle">GND</text>
+<text class="t" x="906.0" y="710.0" text-anchor="start">motor supply −, to U3 GND</text>
+<text class="pin" x="820.0" y="730.0" text-anchor="start">  2</text>
+<rect x="854" y="719.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="876.0" y="730.0" text-anchor="middle">VS</text>
+<text class="t" x="906.0" y="730.0" text-anchor="start">motor supply +, to U3 VS</text>
+<text class="s2" x="820.0" y="752.0" text-anchor="start">Motor supply for U3 (motor 2), from the EMS. Unused in</text>
+<text class="s2" x="820.0" y="766.0" text-anchor="start">one-driver mode.</text>
+<rect x="1189" y="664.0" width="365" height="108" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="1201.0" y="686.0" text-anchor="start">J14  5.1 V in (PINGs)</text>
+<text class="pin" x="1203.0" y="710.0" text-anchor="start">■ 1</text>
+<rect x="1237" y="699.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="1259.0" y="710.0" text-anchor="middle">−</text>
+<text class="t" x="1289.0" y="710.0" text-anchor="start">ground</text>
+<text class="pin" x="1203.0" y="730.0" text-anchor="start">  2</text>
+<rect x="1237" y="719.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="1259.0" y="730.0" text-anchor="middle">+</text>
+<text class="t" x="1289.0" y="730.0" text-anchor="start">+5.1 V input</text>
+<text class="s2" x="1203.0" y="752.0" text-anchor="start">Second 5.1 V pair from the step-down: the four PINGs.</text>
+<rect x="40" y="790.0" width="365" height="148" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="52.0" y="812.0" text-anchor="start">J12  motor 1</text>
+<text class="pin" x="54.0" y="836.0" text-anchor="start">■ 1</text>
+<rect x="88" y="825.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="110.0" y="836.0" text-anchor="middle">A2</text>
+<text class="t" x="140.0" y="836.0" text-anchor="start">driver U2 A2 output</text>
+<text class="pin" x="54.0" y="856.0" text-anchor="start">  2</text>
+<rect x="88" y="845.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="110.0" y="856.0" text-anchor="middle">A1</text>
+<text class="t" x="140.0" y="856.0" text-anchor="start">driver U2 A1 output</text>
+<text class="pin" x="54.0" y="876.0" text-anchor="start">  3</text>
+<rect x="88" y="865.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="110.0" y="876.0" text-anchor="middle">B1</text>
+<text class="t" x="140.0" y="876.0" text-anchor="start">driver U2 B1 output</text>
+<text class="pin" x="54.0" y="896.0" text-anchor="start">  4</text>
+<rect x="88" y="885.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="110.0" y="896.0" text-anchor="middle">B2</text>
+<text class="t" x="140.0" y="896.0" text-anchor="start">driver U2 B2 output</text>
+<text class="s2" x="54.0" y="918.0" text-anchor="start">A1 + A2 = one coil, B1 + B2 = the other. Swap A1/A2 to</text>
+<text class="s2" x="54.0" y="932.0" text-anchor="start">reverse direction.</text>
+<rect x="423" y="790.0" width="365" height="148" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="435.0" y="812.0" text-anchor="start">J13  motor 2</text>
+<text class="pin" x="437.0" y="836.0" text-anchor="start">■ 1</text>
+<rect x="471" y="825.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="493.0" y="836.0" text-anchor="middle">B2</text>
+<text class="t" x="523.0" y="836.0" text-anchor="start">driver U3 B2 output</text>
+<text class="pin" x="437.0" y="856.0" text-anchor="start">  2</text>
+<rect x="471" y="845.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="493.0" y="856.0" text-anchor="middle">B1</text>
+<text class="t" x="523.0" y="856.0" text-anchor="start">driver U3 B1 output</text>
+<text class="pin" x="437.0" y="876.0" text-anchor="start">  3</text>
+<rect x="471" y="865.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="493.0" y="876.0" text-anchor="middle">A1</text>
+<text class="t" x="523.0" y="876.0" text-anchor="start">driver U3 A1 output</text>
+<text class="pin" x="437.0" y="896.0" text-anchor="start">  4</text>
+<rect x="471" y="885.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="493.0" y="896.0" text-anchor="middle">A2</text>
+<text class="t" x="523.0" y="896.0" text-anchor="start">driver U3 A2 output</text>
+<text class="s2" x="437.0" y="918.0" text-anchor="start">A1 + A2 = one coil, B1 + B2 = the other. Swap A1/A2 to</text>
+<text class="s2" x="437.0" y="932.0" text-anchor="start">reverse direction.</text>
+<rect x="806" y="790.0" width="365" height="148" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="818.0" y="812.0" text-anchor="start">J15  motor 2 (1 driver)</text>
+<text class="pin" x="820.0" y="836.0" text-anchor="start">■ 1</text>
+<rect x="854" y="825.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="876.0" y="836.0" text-anchor="middle">A2</text>
+<text class="t" x="906.0" y="836.0" text-anchor="start">driver U2 A2 output</text>
+<text class="pin" x="820.0" y="856.0" text-anchor="start">  2</text>
+<rect x="854" y="845.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="876.0" y="856.0" text-anchor="middle">A1</text>
+<text class="t" x="906.0" y="856.0" text-anchor="start">driver U2 A1 output</text>
+<text class="pin" x="820.0" y="876.0" text-anchor="start">  3</text>
+<rect x="854" y="865.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="876.0" y="876.0" text-anchor="middle">B1</text>
+<text class="t" x="906.0" y="876.0" text-anchor="start">driver U2 B1 output</text>
+<text class="pin" x="820.0" y="896.0" text-anchor="start">  4</text>
+<rect x="854" y="885.0" width="44" height="15" rx="3" fill="#8a5a00"/>
+<text class="pw" x="876.0" y="896.0" text-anchor="middle">B2</text>
+<text class="t" x="906.0" y="896.0" text-anchor="start">driver U2 B2 output</text>
+<text class="s2" x="820.0" y="918.0" text-anchor="start">Parallel to J12 (U2). For one-driver use: leave U3 out,</text>
+<text class="s2" x="820.0" y="932.0" text-anchor="start">plug motor 2 here.</text>
+<rect x="1189" y="790.0" width="365" height="128" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="1201.0" y="812.0" text-anchor="start">J1  PING front</text>
+<text class="pin" x="1203.0" y="836.0" text-anchor="start">■ 1</text>
+<rect x="1237" y="825.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="1259.0" y="836.0" text-anchor="middle">GND</text>
+<text class="t" x="1289.0" y="836.0" text-anchor="start">ground</text>
+<text class="pin" x="1203.0" y="856.0" text-anchor="start">  2</text>
+<rect x="1237" y="845.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="1259.0" y="856.0" text-anchor="middle">5V</text>
+<text class="t" x="1289.0" y="856.0" text-anchor="start">+5.1 V</text>
+<text class="pin" x="1203.0" y="876.0" text-anchor="start">  3</text>
+<rect x="1237" y="865.0" width="44" height="15" rx="3" fill="#0f8a99"/>
+<text class="pw" x="1259.0" y="876.0" text-anchor="middle">SIG</text>
+<text class="t" x="1289.0" y="876.0" text-anchor="start">ESP32 GPIO5 via divider R3/R4</text>
+<text class="s2" x="1203.0" y="898.0" text-anchor="start">PING))) pins SIG / 5V / GND, same names. SIG is 5 V on this</text>
+<text class="s2" x="1203.0" y="912.0" text-anchor="start">side.</text>
+<rect x="1189" y="936.0" width="365" height="128" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="1201.0" y="958.0" text-anchor="start">J2  PING rear</text>
+<text class="pin" x="1203.0" y="982.0" text-anchor="start">■ 1</text>
+<rect x="1237" y="971.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="1259.0" y="982.0" text-anchor="middle">GND</text>
+<text class="t" x="1289.0" y="982.0" text-anchor="start">ground</text>
+<text class="pin" x="1203.0" y="1002.0" text-anchor="start">  2</text>
+<rect x="1237" y="991.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="1259.0" y="1002.0" text-anchor="middle">5V</text>
+<text class="t" x="1289.0" y="1002.0" text-anchor="start">+5.1 V</text>
+<text class="pin" x="1203.0" y="1022.0" text-anchor="start">  3</text>
+<rect x="1237" y="1011.0" width="44" height="15" rx="3" fill="#0f8a99"/>
+<text class="pw" x="1259.0" y="1022.0" text-anchor="middle">SIG</text>
+<text class="t" x="1289.0" y="1022.0" text-anchor="start">ESP32 GPIO17 via divider R5/R6</text>
+<text class="s2" x="1203.0" y="1044.0" text-anchor="start">PING))) pins SIG / 5V / GND, same names. SIG is 5 V on this</text>
+<text class="s2" x="1203.0" y="1058.0" text-anchor="start">side.</text>
+<rect x="40" y="956.0" width="365" height="128" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="52.0" y="978.0" text-anchor="start">J3  PING left</text>
+<text class="pin" x="54.0" y="1002.0" text-anchor="start">■ 1</text>
+<rect x="88" y="991.0" width="44" height="15" rx="3" fill="#0f8a99"/>
+<text class="pw" x="110.0" y="1002.0" text-anchor="middle">SIG</text>
+<text class="t" x="140.0" y="1002.0" text-anchor="start">ESP32 GPIO16 via divider R7/R8</text>
+<text class="pin" x="54.0" y="1022.0" text-anchor="start">  2</text>
+<rect x="88" y="1011.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="110.0" y="1022.0" text-anchor="middle">5V</text>
+<text class="t" x="140.0" y="1022.0" text-anchor="start">+5.1 V</text>
+<text class="pin" x="54.0" y="1042.0" text-anchor="start">  3</text>
+<rect x="88" y="1031.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="110.0" y="1042.0" text-anchor="middle">GND</text>
+<text class="t" x="140.0" y="1042.0" text-anchor="start">ground</text>
+<text class="s2" x="54.0" y="1064.0" text-anchor="start">PING))) pins SIG / 5V / GND, same names. SIG is 5 V on this</text>
+<text class="s2" x="54.0" y="1078.0" text-anchor="start">side.</text>
+<rect x="423" y="956.0" width="365" height="128" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="435.0" y="978.0" text-anchor="start">J4  PING right</text>
+<text class="pin" x="437.0" y="1002.0" text-anchor="start">■ 1</text>
+<rect x="471" y="991.0" width="44" height="15" rx="3" fill="#0f8a99"/>
+<text class="pw" x="493.0" y="1002.0" text-anchor="middle">SIG</text>
+<text class="t" x="523.0" y="1002.0" text-anchor="start">ESP32 GPIO4 via divider R9/R10</text>
+<text class="pin" x="437.0" y="1022.0" text-anchor="start">  2</text>
+<rect x="471" y="1011.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="493.0" y="1022.0" text-anchor="middle">5V</text>
+<text class="t" x="523.0" y="1022.0" text-anchor="start">+5.1 V</text>
+<text class="pin" x="437.0" y="1042.0" text-anchor="start">  3</text>
+<rect x="471" y="1031.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="493.0" y="1042.0" text-anchor="middle">GND</text>
+<text class="t" x="523.0" y="1042.0" text-anchor="start">ground</text>
+<text class="s2" x="437.0" y="1064.0" text-anchor="start">PING))) pins SIG / 5V / GND, same names. SIG is 5 V on this</text>
+<text class="s2" x="437.0" y="1078.0" text-anchor="start">side.</text>
+<rect x="806" y="956.0" width="365" height="148" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="818.0" y="978.0" text-anchor="start">J5  MPU9250</text>
+<text class="pin" x="820.0" y="1002.0" text-anchor="start">■ 1</text>
+<rect x="854" y="991.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="876.0" y="1002.0" text-anchor="middle">GND</text>
+<text class="t" x="906.0" y="1002.0" text-anchor="start">ground</text>
+<text class="pin" x="820.0" y="1022.0" text-anchor="start">  2</text>
+<rect x="854" y="1011.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="876.0" y="1022.0" text-anchor="middle">3V3</text>
+<text class="t" x="906.0" y="1022.0" text-anchor="start">+3.3 V from the ESP32 regulator</text>
+<text class="pin" x="820.0" y="1042.0" text-anchor="start">  3</text>
+<rect x="854" y="1031.0" width="44" height="15" rx="3" fill="#1c6fd1"/>
+<text class="pw" x="876.0" y="1042.0" text-anchor="middle">SDA</text>
+<text class="t" x="906.0" y="1042.0" text-anchor="start">ESP32 GPIO23</text>
+<text class="pin" x="820.0" y="1062.0" text-anchor="start">  4</text>
+<rect x="854" y="1051.0" width="44" height="15" rx="3" fill="#1c6fd1"/>
+<text class="pw" x="876.0" y="1062.0" text-anchor="middle">SCL</text>
+<text class="t" x="906.0" y="1062.0" text-anchor="start">ESP32 GPIO22</text>
+<text class="s2" x="820.0" y="1084.0" text-anchor="start">Module pins of the same name. AD0 to GND on the module: I²C</text>
+<text class="s2" x="820.0" y="1098.0" text-anchor="start">address 0x68.</text>
+<rect x="1189" y="1082.0" width="365" height="148" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="1201.0" y="1104.0" text-anchor="start">J6  AS5600 #1</text>
+<text class="pin" x="1203.0" y="1128.0" text-anchor="start">■ 1</text>
+<rect x="1237" y="1117.0" width="44" height="15" rx="3" fill="#1c6fd1"/>
+<text class="pw" x="1259.0" y="1128.0" text-anchor="middle">SCL</text>
+<text class="t" x="1289.0" y="1128.0" text-anchor="start">ESP32 GPIO22</text>
+<text class="pin" x="1203.0" y="1148.0" text-anchor="start">  2</text>
+<rect x="1237" y="1137.0" width="44" height="15" rx="3" fill="#1c6fd1"/>
+<text class="pw" x="1259.0" y="1148.0" text-anchor="middle">SDA</text>
+<text class="t" x="1289.0" y="1148.0" text-anchor="start">ESP32 GPIO23</text>
+<text class="pin" x="1203.0" y="1168.0" text-anchor="start">  3</text>
+<rect x="1237" y="1157.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="1259.0" y="1168.0" text-anchor="middle">3V3</text>
+<text class="t" x="1289.0" y="1168.0" text-anchor="start">+3.3 V from the ESP32 regulator</text>
+<text class="pin" x="1203.0" y="1188.0" text-anchor="start">  4</text>
+<rect x="1237" y="1177.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="1259.0" y="1188.0" text-anchor="middle">GND</text>
+<text class="t" x="1289.0" y="1188.0" text-anchor="start">ground</text>
+<text class="s2" x="1203.0" y="1210.0" text-anchor="start">Module pins of the same name. Fixed address 0x36; DIR pin</text>
+<text class="s2" x="1203.0" y="1224.0" text-anchor="start">set on the module.</text>
+<rect x="40" y="1102.0" width="365" height="148" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="52.0" y="1124.0" text-anchor="start">J7  AS5600 #2</text>
+<text class="pin" x="54.0" y="1148.0" text-anchor="start">■ 1</text>
+<rect x="88" y="1137.0" width="44" height="15" rx="3" fill="#1c6fd1"/>
+<text class="pw" x="110.0" y="1148.0" text-anchor="middle">SCL</text>
+<text class="t" x="140.0" y="1148.0" text-anchor="start">ESP32 GPIO27</text>
+<text class="pin" x="54.0" y="1168.0" text-anchor="start">  2</text>
+<rect x="88" y="1157.0" width="44" height="15" rx="3" fill="#1c6fd1"/>
+<text class="pw" x="110.0" y="1168.0" text-anchor="middle">SDA</text>
+<text class="t" x="140.0" y="1168.0" text-anchor="start">ESP32 GPIO26</text>
+<text class="pin" x="54.0" y="1188.0" text-anchor="start">  3</text>
+<rect x="88" y="1177.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="110.0" y="1188.0" text-anchor="middle">3V3</text>
+<text class="t" x="140.0" y="1188.0" text-anchor="start">+3.3 V from the ESP32 regulator</text>
+<text class="pin" x="54.0" y="1208.0" text-anchor="start">  4</text>
+<rect x="88" y="1197.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="110.0" y="1208.0" text-anchor="middle">GND</text>
+<text class="t" x="140.0" y="1208.0" text-anchor="start">ground</text>
+<text class="s2" x="54.0" y="1230.0" text-anchor="start">Module pins of the same name, on the second I²C bus (same</text>
+<text class="s2" x="54.0" y="1244.0" text-anchor="start">0x36 address).</text>
+<rect x="423" y="1102.0" width="365" height="128" rx="7" fill="#fafafa" stroke="#c8c8c8"/>
+<text class="h" x="435.0" y="1124.0" text-anchor="start">J8  servo</text>
+<text class="pin" x="437.0" y="1148.0" text-anchor="start">■ 1</text>
+<rect x="471" y="1137.0" width="44" height="15" rx="3" fill="#e8890c"/>
+<text class="pw" x="493.0" y="1148.0" text-anchor="middle">S</text>
+<text class="t" x="523.0" y="1148.0" text-anchor="start">ESP32 GPIO13</text>
+<text class="pin" x="437.0" y="1168.0" text-anchor="start">  2</text>
+<rect x="471" y="1157.0" width="44" height="15" rx="3" fill="#d42a2a"/>
+<text class="pw" x="493.0" y="1168.0" text-anchor="middle">+</text>
+<text class="t" x="523.0" y="1168.0" text-anchor="start">+5.1 V</text>
+<text class="pin" x="437.0" y="1188.0" text-anchor="start">  3</text>
+<rect x="471" y="1177.0" width="44" height="15" rx="3" fill="#1d1d1d"/>
+<text class="pw" x="493.0" y="1188.0" text-anchor="middle">−</text>
+<text class="t" x="523.0" y="1188.0" text-anchor="start">ground</text>
+<text class="s2" x="437.0" y="1210.0" text-anchor="start">S = signal (orange/yellow wire), + = red, − = brown/black.</text>
+<rect x="40" y="1293.0" width="26" height="12" rx="3" fill="#e8890c"/>
+<text class="s" x="72.0" y="1303.0" text-anchor="start">servo</text>
+<rect x="155" y="1293.0" width="26" height="12" rx="3" fill="#0f9d74"/>
+<text class="s" x="187.0" y="1303.0" text-anchor="start">EN</text>
+<rect x="243" y="1293.0" width="26" height="12" rx="3" fill="#9b36c9"/>
+<text class="s" x="275.0" y="1303.0" text-anchor="start">STEP</text>
+<rect x="349" y="1293.0" width="26" height="12" rx="3" fill="#5b3fd1"/>
+<text class="s" x="381.0" y="1303.0" text-anchor="start">DIR</text>
+<rect x="446" y="1293.0" width="26" height="12" rx="3" fill="#1c6fd1"/>
+<text class="s" x="478.0" y="1303.0" text-anchor="start">I²C</text>
+<rect x="543" y="1293.0" width="26" height="12" rx="3" fill="#0f8a99"/>
+<text class="s" x="575.0" y="1303.0" text-anchor="start">PING</text>
+<rect x="649" y="1293.0" width="26" height="12" rx="3" fill="#d42a2a"/>
+<text class="s" x="681.0" y="1303.0" text-anchor="start">power</text>
+<rect x="764" y="1293.0" width="26" height="12" rx="3" fill="#1d1d1d"/>
+<text class="s" x="796.0" y="1303.0" text-anchor="start">ground</text>
+<rect x="888" y="1293.0" width="26" height="12" rx="3" fill="#8a5a00"/>
+<text class="s" x="920.0" y="1303.0" text-anchor="start">motor coil</text>
+<text class="s" x="40.0" y="1324.0" text-anchor="start">PING dividers: 1 kΩ from SIG to the GPIO, 1.8 kΩ from the GPIO to GND, so the 5.1 V echo reaches the ESP32 as 3.28 V. All grounds are common.</text>
+</svg>

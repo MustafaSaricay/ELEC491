@@ -1,0 +1,10 @@
+# KiCad local / generated files
+*.kicad_prl
+*-backups/
+fp-info-cache
+_autosave-*
+*.lck
+# concept-router scratch output
+tools/concept/png/
+tools/concept/log*.txt
+tools/concept/__pycache__/

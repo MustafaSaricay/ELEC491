@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "elec491")(type "KiCad")(uri "${KIPRJMOD}/elec491.kicad_sym")(options "")(descr "ELEC 491 car: modules"))
+)

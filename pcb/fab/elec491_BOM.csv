@@ -1,0 +1,22 @@
+Designator,Qty,Parts to solder,Value,Description,Footprint,Mount
+C1,1,1,1000uF 16V,"Electrolytic capacitor, radial, D10 mm, 5.0 mm lead spacing",CP_Radial_D10.0mm_P5.00mm,THT
+"C3,C4",2,2,100uF 35V,"Electrolytic capacitor, radial, D6.3 mm, 2.5 mm lead spacing",CP_Radial_D6.3mm_P2.50mm,THT
+J1,1,1,PING front,"Male pin header 1x3, 2.54 mm, straight",PinHeader_1x03_P2.54mm_Vertical,THT
+J2,1,1,PING rear,"Male pin header 1x3, 2.54 mm, straight",PinHeader_1x03_P2.54mm_Vertical,THT
+J3,1,1,PING left,"Male pin header 1x3, 2.54 mm, straight",PinHeader_1x03_P2.54mm_Vertical,THT
+J4,1,1,PING right,"Male pin header 1x3, 2.54 mm, straight",PinHeader_1x03_P2.54mm_Vertical,THT
+J5,1,1,MPU9250,"Male pin header 1x4, 2.54 mm, straight",PinHeader_1x04_P2.54mm_Vertical,THT
+J6,1,1,AS5600 #1,"Male pin header 1x4, 2.54 mm, straight",PinHeader_1x04_P2.54mm_Vertical,THT
+J7,1,1,AS5600 #2,"Male pin header 1x4, 2.54 mm, straight",PinHeader_1x04_P2.54mm_Vertical,THT
+J8,1,1,servo,"Male pin header 1x3, 2.54 mm, straight",PinHeader_1x03_P2.54mm_Vertical,THT
+J9,1,1,5.1 V in,"Screw terminal 2-pin, 5.08 mm pitch (Phoenix MKDS 1,5/2-5,08 or equivalent)","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT
+J10,1,1,VS 1 (EMS),"Screw terminal 2-pin, 5.08 mm pitch (Phoenix MKDS 1,5/2-5,08 or equivalent)","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT
+J11,1,1,VS 2 (EMS),"Screw terminal 2-pin, 5.08 mm pitch (Phoenix MKDS 1,5/2-5,08 or equivalent)","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",THT
+J12,1,1,motor 1,"Male pin header 1x4, 2.54 mm, straight",PinHeader_1x04_P2.54mm_Vertical,THT
+J13,1,1,motor 2,"Male pin header 1x4, 2.54 mm, straight",PinHeader_1x04_P2.54mm_Vertical,THT
+J15,1,1,M2 alt,"Male pin header 1x4, 2.54 mm, straight",PinHeader_1x04_P2.54mm_Vertical,THT
+R1,1,1,10k,"Resistor, axial, 1/4 W, 1 %, THT, 7.62 mm lead spacing",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,THT
+"R2,R4,R6,R8",4,4,1k,"Resistor, axial, 1/4 W, 1 %, THT, 7.62 mm lead spacing",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,THT
+"R3,R5,R7,R9",4,4,1k8,"Resistor, axial, 1/4 W, 1 %, THT, 7.62 mm lead spacing",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,THT
+U1,1,2,ESP32 DevKit V1 (socket),"Socket for ESP32 DevKit V1: 2 x female header 1x15, 2.54 mm (rows 25.4 mm apart). ESP32 module not soldered",ESP32_DevKitV1_30pin_Socket,THT
+"U2,U3",2,4,TMC2209 (socket),"Socket for TMC2209 StepStick: 2 x female header 1x8, 2.54 mm (rows 12.7 mm apart). Driver module not soldered",TMC2209_StepStick_Socket,THT
