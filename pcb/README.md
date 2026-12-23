@@ -62,6 +62,42 @@ $KPY tools/build_pcb.py && $KPY tools/build_sch.py && $KPY tools/stitch_gnd.py
 kicad-cli pcb drc --schematic-parity elec491_board.kicad_pcb && kicad-cli sch erc elec491_board.kicad_sch
 ```
 
+## Version 2 (`v2/`)
+
+Same circuit and placement as version 1. Via pads are 0.8 mm instead of 0.6 mm (drill still 0.3 mm), because the board maker needs at least 0.8 mm. The GND stitching vias were placed again for the bigger pads. The polarity labels of J9, J10 and J11 sit outside the terminals, so they stay readable after soldering, and the first piece of the PGND1 track at U2 is 2 mm wide instead of 0.4 mm. The silkscreen says "rev 0.2b" (files that say "rev 0.2" are older).
+
+- Open `v2/elec491_board_v2.kicad_pro`. The maker's limits are in `v2/elec491_board_v2.kicad_dru`, so KiCad's DRC checks them.
+- Send `v2/fab/elec491_v2_gerber.zip`, not the version 1 zip.
+
+```bash
+$KPY tools/make_v2.py && $KPY tools/stitch_gnd.py v2/elec491_board_v2.kicad_pcb 0.8 && $KPY tools/make_fab.py v2/elec491_board_v2.kicad_pcb elec491_v2
+```
+
+`make_v2.py` rebuilds the KiCad files in `v2/` from version 1, so it overwrites manual edits made there.
+
+## Version 3 (`v3/`): the one to order
+
+Version 2 with separate STEP and DIR lines for the two motor drivers, so each motor can have its own speed and direction. Placement, connectors and all other tracks are the same. The silkscreen says "rev 0.3".
+
+| Signal | Motor 1 (U2) | Motor 2 (U3) |
+|---|---|---|
+| STEP | GPIO25 | GPIO19 (new) |
+| DIR | GPIO26 | GPIO18 (new) |
+| EN | GPIO27 | GPIO27 (shared: one pin turns both motors off) |
+
+- Send `v3/fab/elec491_v3_gerber.zip`.
+- **Firmware:** the current ESP32 code only drives GPIO25/26, so on this board it turns motor 1 only. Until it is extended, leave U3 out and plug motor 2 into J15: both motors then run from U2 as before. What is left to do: [`TODO_v3_two_motors.md`](../Android%20Program/esp32/TODO_v3_two_motors.md).
+
+```bash
+$KPY tools/make_v3.py && $KPY tools/stitch_gnd.py v3/elec491_board_v3.kicad_pcb 0.8 && $KPY tools/make_fab.py v3/elec491_board_v3.kicad_pcb elec491_v3
+```
+
+`make_v3.py` rebuilds the KiCad files in `v3/` from version 2, so it overwrites manual edits made there.
+
+## Backup on perfboard
+
+[`../protoboard_yerlesim.svg`](../protoboard_yerlesim.svg): hole-by-hole layout and wire list for a 42 x 30 hole perfboard with separate pads (in Turkish). Same connections as v2, without J15. Made by `protoboard/protoboard.py`, which checks itself against the v2 board's netlist (`protoboard/netlist_v2.py` exports it).
+
 ## Ordering (`fab/`)
 
 `tools/make_fab.py` (KiCad's Python) writes everything the board maker asks for:

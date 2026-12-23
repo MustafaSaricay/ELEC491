@@ -1,5 +1,7 @@
 # ESP32 motor midlayer
 
+> **Open task:** PCB v3 has separate STEP/DIR lines per motor, and this firmware does not drive motor 2's yet. See [TODO_v3_two_motors.md](TODO_v3_two_motors.md).
+
 ```
 App ──Wi-Fi──► Pi: server.py → control.py (50 Hz, slew limit, e-stop, stale check)
                       │ esp32.py: "C <seq> <servo_us> <steps/s> <flags>*XX"

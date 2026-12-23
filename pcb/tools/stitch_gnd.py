@@ -10,17 +10,19 @@ removes the vias and top pour it added before.
 """
 import math
 import os
+import sys
 
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRJ = os.path.dirname(HERE)
-PCB = os.path.join(PRJ, "elec491_board.kicad_pcb")
+# optional arguments: board file, via pad diameter (mm)
+PCB = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(PRJ, "elec491_board.kicad_pcb")
 
-VIA_D, VIA_DRILL = 0.6, 0.3
+VIA_D, VIA_DRILL = float(sys.argv[2]) if len(sys.argv) > 2 else 0.6, 0.3
 STEP = 0.635          # candidate grid (mm)
-RING = 0.45           # via centre must sit this far inside both pours (via r 0.3 + margin)
-PAD_KEEP = 1.6        # no via closer than this to any pad centre (mm)
+RING = VIA_D / 2 + 0.15   # via centre must sit this far inside both pours (via radius + margin)
+PAD_KEEP = 1.3 + VIA_D / 2   # no via closer than this to any pad centre (mm)
 VIA_KEEP = 4.0        # stitching vias at least this far apart (mm)
 GRID = 12.0           # extra stitching: one via per GRID x GRID mm cell where possible
 MIN_ISLAND = 3.0      # ignore pour slivers smaller than this (mm^2)

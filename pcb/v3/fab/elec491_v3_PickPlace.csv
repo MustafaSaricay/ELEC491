@@ -1,0 +1,30 @@
+Designator,Value,Footprint,Mid X (mm),Mid Y (mm),Rotation,Layer
+C1,1000uF 16V,CP_Radial_D10.0mm_P5.00mm,17.790,73.710,0,Top
+C3,100uF 35V,CP_Radial_D6.3mm_P2.50mm,80.040,85.775,0,Top
+C4,100uF 35V,CP_Radial_D6.3mm_P2.50mm,83.870,64.840,270,Top
+J1,PING front,PinHeader_1x03_P2.54mm_Vertical,94.030,35.610,0,Top
+J2,PING rear,PinHeader_1x03_P2.54mm_Vertical,94.030,24.180,0,Top
+J3,PING left,PinHeader_1x03_P2.54mm_Vertical,63.550,3.860,90,Top
+J4,PING right,PinHeader_1x03_P2.54mm_Vertical,76.250,3.860,90,Top
+J5,MPU9250,PinHeader_1x04_P2.54mm_Vertical,14.020,95.300,90,Top
+J6,AS5600 #1,PinHeader_1x04_P2.54mm_Vertical,29.260,95.300,90,Top
+J7,AS5600 #2,PinHeader_1x04_P2.54mm_Vertical,45.770,95.300,90,Top
+J8,servo,PinHeader_1x03_P2.54mm_Vertical,3.860,77.520,0,Top
+J9,5.1 V in,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",3.860,64.820,90,Top
+J10,VS 1 (EMS),"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",78.790,94.665,0,Top
+J11,VS 2 (EMS),"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",94.030,66.090,270,Top
+J12,motor 1,PinHeader_1x04_P2.54mm_Vertical,94.030,77.520,0,Top
+J13,motor 2,PinHeader_1x04_P2.54mm_Vertical,94.030,50.850,0,Top
+J15,M2 alt,PinHeader_1x04_P2.54mm_Vertical,86.410,77.520,0,Top
+R1,10k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,64.820,80.060,270,Top
+R2,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,58.470,33.070,270,Top
+R3,1k8,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,58.470,22.910,270,Top
+R4,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,62.280,33.070,270,Top
+R5,1k8,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,62.280,22.910,270,Top
+R6,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,66.090,33.070,270,Top
+R7,1k8,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,66.090,22.910,270,Top
+R8,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,69.900,33.070,270,Top
+R9,1k8,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,69.900,22.910,270,Top
+U1,ESP32 DevKit V1 (socket),ESP32_DevKitV1_30pin_Socket,27.990,21.640,0,Top
+U2,TMC2209 (socket),TMC2209_StepStick_Socket,64.820,77.520,0,Top
+U3,TMC2209 (socket),TMC2209_StepStick_Socket,64.820,50.850,0,Top

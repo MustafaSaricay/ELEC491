@@ -12,14 +12,17 @@ import csv
 import os
 import shutil
 import subprocess
+import sys
 import zipfile
 
 import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRJ = os.path.dirname(HERE)
-PCB = os.path.join(PRJ, "elec491_board.kicad_pcb")
-OUT = os.path.join(PRJ, "fab")
+# optional arguments: board file (outputs go to fab/ beside it), prefix of the output names
+PCB = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(PRJ, "elec491_board.kicad_pcb")
+OUT = os.path.join(os.path.dirname(PCB), "fab")
+PREFIX = sys.argv[2] if len(sys.argv) > 2 else "elec491"
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 LAYERS = "F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts"
 
@@ -59,7 +62,7 @@ def main():
         "-o", gdir + "/", PCB)
     run("pcb", "export", "drill", "--format", "excellon", "--excellon-units", "mm",
         "--generate-map", "--map-format", "pdf", "-o", gdir + "/", PCB)
-    with zipfile.ZipFile(os.path.join(OUT, "elec491_gerber.zip"), "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(os.path.join(OUT, PREFIX + "_gerber.zip"), "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(os.listdir(gdir)):
             if not f.endswith(".pdf"):          # drill map is for people, not for the fab
                 z.write(os.path.join(gdir, f), f)
@@ -71,7 +74,7 @@ def main():
 
     fps = sorted(board.GetFootprints(), key=lambda f: natural(f.GetReference()))
     groups = {}
-    with open(os.path.join(OUT, "elec491_PickPlace.csv"), "w", newline="") as f:
+    with open(os.path.join(OUT, PREFIX + "_PickPlace.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Value", "Footprint", "Mid X (mm)", "Mid Y (mm)", "Rotation", "Layer"])
         for fp in fps:
@@ -88,7 +91,7 @@ def main():
                         f"{fp.GetOrientationDegrees() % 360:.0f}", "Top" if not fp.IsFlipped() else "Bottom"])
             groups.setdefault((val, name), []).append(ref)
 
-    with open(os.path.join(OUT, "elec491_BOM.csv"), "w", newline="") as f:
+    with open(os.path.join(OUT, PREFIX + "_BOM.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Qty", "Parts to solder", "Value", "Description", "Footprint", "Mount"])
         for (val, name), refs in sorted(groups.items(), key=lambda kv: natural(kv[1][0])):

@@ -1,0 +1,13 @@
+(version 1)
+# Board maker's limits for plated two-sided boards
+(rule "copper to copper 0.20 mm"
+	(constraint clearance (min 0.2mm)))
+(rule "GND pour to pads and tracks 0.25 mm"
+	(condition "A.Type == 'Zone'")
+	(constraint clearance (min 0.25mm)))
+(rule "via pad 0.80 mm"
+	(condition "A.Type == 'Via'")
+	(constraint via_diameter (min 0.8mm)))
+(rule "pad at least 0.50 mm wider than its hole"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+	(constraint annular_width (min 0.25mm)))
